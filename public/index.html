@@ -129,7 +129,41 @@
                 display: none !important;
             }
         }
+
+        /* Document Studio */
+        .studio-toolbar { display:flex; flex-wrap:wrap; gap:6px; align-items:center; }
+        .studio-toolbar .tb-btn { height:34px; min-width:34px; padding:0 10px; border:1px solid #cbd5e1; background:#fff; color:#334155; border-radius:8px; font-size:12px; font-weight:600; cursor:pointer; display:inline-flex; align-items:center; justify-content:center; gap:6px; }
+        .studio-toolbar .tb-btn:hover { background:#f8fafc; border-color:#94a3b8; }
+        .studio-toolbar .tb-btn:active { background:#e2e8f0; }
+        .studio-toolbar .tb-sep { width:1px; height:26px; background:#e2e8f0; margin:0 2px; }
+        .studio-toolbar select { height:34px; border:1px solid #cbd5e1; border-radius:8px; padding:0 8px; font-size:12px; background:#fff; color:#334155; }
+        .studio-page-wrap { background:#e2e8f0; padding:24px; border-radius:12px; overflow:auto; }
+        .studio-page { background:#fff; color:#0f172a; margin:0 auto; box-shadow:0 8px 24px rgba(15,23,42,.12); border:1px solid #cbd5e1; min-height:11in; width:8.5in; padding:1in; font-family:"Times New Roman", Georgia, serif; font-size:12pt; line-height:1.6; outline:none; }
+        .studio-page.landscape { width:11in; min-height:8.5in; }
+        .studio-page h1 { font-size:16pt; font-weight:700; text-align:center; margin:0 0 .25em; }
+        .studio-page h2 { font-size:13pt; font-weight:700; margin:1em 0 .35em; }
+        .studio-page h3 { font-size:12pt; font-weight:700; margin:.8em 0 .25em; }
+        .studio-page p { margin:0 0 .75em; }
+        .studio-page table { width:100%; border-collapse:collapse; margin:.75em 0; font-size:11pt; }
+        .studio-page th, .studio-page td { border:1px solid #334155; padding:6px 8px; vertical-align:top; }
+        .studio-page th { background:#f1f5f9; font-weight:700; }
+        .studio-page .doc-center { text-align:center; }
+        .studio-page .doc-right { text-align:right; }
+        .studio-page .doc-justify { text-align:justify; }
+        .studio-page .muted { color:#475569; }
+        .studio-page .page-break { border-top:2px dashed #94a3b8; margin:16px 0; padding-top:16px; page-break-before:always; }
+        .studio-page:focus { box-shadow:0 0 0 2px rgba(37,99,235,.2), 0 8px 24px rgba(15,23,42,.12); }
+        .studio-meta label { display:block; font-size:11px; font-weight:700; color:#475569; margin-bottom:4px; }
+        .studio-meta input, .studio-meta select { width:100%; border:1px solid #cbd5e1; border-radius:8px; padding:8px 10px; font-size:12px; background:#fff; color:#0f172a; }
+        .studio-meta input:focus, .studio-meta select:focus { outline:none; border-color:#3b82f6; box-shadow:0 0 0 3px rgba(59,130,246,.1); }
+        @media print {
+            body * { visibility:hidden !important; }
+            #studioPrintArea, #studioPrintArea * { visibility:visible !important; }
+            #studioPrintArea { position:absolute; left:0; top:0; width:100%; margin:0; padding:0; box-shadow:none; border:0; }
+        }
+
     </style>
+
 </head>
 <body class="antialiased selection:bg-sk-royal selection:text-white overflow-hidden h-screen flex flex-col">
 
@@ -205,6 +239,14 @@
                         <span id="navCountReviewQueue" class="rail-label font-mono tabular-nums text-[11px] text-sk-gold font-bold">2</span>
                     </button>
 
+                    <button type="button" data-nav="studio" onclick="switchView('studio')" class="nav-item-btn w-full flex items-center justify-between px-3 py-2.5 rounded-lg text-xs font-semibold text-slate-300 hover:bg-slate-800/80 hover:text-white transition-colors">
+                        <span class="flex items-center gap-3 min-w-0">
+                            <i class="fa-solid fa-file-pen w-4 text-center shrink-0"></i>
+                            <span class="rail-label truncate">Document Studio</span>
+                        </span>
+                        <span class="rail-label text-[10px] px-1.5 py-0.5 rounded bg-sk-gold/20 text-sk-gold font-semibold">New</span>
+                    </button>
+
                     <button type="button" data-nav="compliance" onclick="switchView('compliance')" class="nav-item-btn w-full flex items-center justify-between px-3 py-2.5 rounded-lg text-xs font-semibold text-slate-300 hover:bg-slate-800/80 hover:text-white transition-colors">
                         <span class="flex items-center gap-3 min-w-0">
                             <i class="fa-solid fa-list-check w-4 text-center shrink-0"></i>
@@ -225,7 +267,7 @@
             <div class="p-3 border-t border-slate-800 bg-slate-900/70 space-y-3">
                 <div class="rail-role-details space-y-1.5">
                     <div class="flex items-center justify-between text-[11px] text-slate-400">
-                        <label for="sidebarRoleSelector" class="font-semibold text-slate-300">Active RBAC Actor</label>
+                        <label for="sidebarRoleSelector" class="font-semibold text-slate-300">Demo role (for testing)</label>
                         <span id="activeUserCodeLabel" class="font-mono text-[10px] text-sk-gold">USR-TREAS</span>
                     </div>
                     <select id="sidebarRoleSelector" aria-label="Switch Active SK Actor Role" onchange="switchActiveRole(this.value)" class="w-full bg-slate-800 text-white text-xs font-medium rounded-lg px-2.5 py-2 border border-slate-700 focus:outline-none focus:border-sk-gold cursor-pointer">
@@ -433,7 +475,7 @@
                                 <div class="px-5 py-4 border-b border-slate-200 flex items-center justify-between">
                                     <div>
                                         <h3 class="text-sm font-bold text-slate-900">Priority Bottleneck & Action Queue</h3>
-                                        <p class="text-xs text-slate-500">Records requiring Chairperson review, officer revision, or wet-signed archival</p>
+                                        <p class="text-xs text-slate-500">Open a record to preview the document details, then approve or request revision.</p>
                                     </div>
                                     <button type="button" onclick="switchView('review-queue')" class="text-xs font-semibold text-sk-royal hover:underline cursor-pointer">
                                         Open Review Inbox →
@@ -626,7 +668,7 @@
                                 Chairperson Review Queue & Officer Revision Tracker
                             </h2>
                             <p class="text-xs text-slate-500 mt-0.5">
-                                Inspect mandatory requirement completeness, approve compliant submissions, request revisions with mandatory remarks, or upload wet-signed final copies.
+                                Start with <strong>Preview document</strong> to read the summary, then use <strong>Review / take action</strong> when you’re ready.
                             </p>
                         </div>
                         <div class="flex items-center gap-2 shrink-0">
@@ -678,7 +720,178 @@
                 <!-- ===============================================================
                      VIEW 4: COMPLIANCE (Requirement Checklists & Admin Setup)
                      =============================================================== -->
-                <section data-view="compliance" aria-hidden="true" class="view-panel hidden max-w-7xl mx-auto space-y-6">
+                <!-- 4B. DOCUMENT STUDIO -->
+        <section data-view="studio" aria-hidden="true" class="view-panel hidden max-w-7xl mx-auto space-y-5">
+            <div class="flex flex-col md:flex-row md:items-end justify-between gap-4 border-b border-slate-200 pb-4">
+                <div>
+                    <p class="text-[11px] font-semibold text-slate-500 uppercase tracking-wider mb-1">Create / edit official documents</p>
+                    <h2 class="text-2xl font-display font-bold text-slate-900">Document Studio</h2>
+                    <p class="text-xs text-slate-500 mt-1">Draft SK documents from templates, edit with rich formatting, save drafts, then submit into the same review workflow.</p>
+                </div>
+                <div class="flex flex-wrap gap-2">
+                    <button type="button" onclick="newStudioDocument('resolution')" class="px-3 py-2 rounded-lg bg-white border border-slate-300 text-slate-700 text-xs font-semibold hover:bg-slate-50 cursor-pointer"><i class="fa-solid fa-gavel mr-1.5 text-slate-500"></i>Resolution</button>
+                    <button type="button" onclick="newStudioDocument('annual_budget')" class="px-3 py-2 rounded-lg bg-white border border-slate-300 text-slate-700 text-xs font-semibold hover:bg-slate-50 cursor-pointer"><i class="fa-solid fa-coins mr-1.5 text-slate-500"></i>Annual Budget</button>
+                    <button type="button" onclick="newStudioDocument('quarterly_budget')" class="px-3 py-2 rounded-lg bg-white border border-slate-300 text-slate-700 text-xs font-semibold hover:bg-slate-50 cursor-pointer"><i class="fa-solid fa-table mr-1.5 text-slate-500"></i>Quarterly Budget</button>
+                    <button type="button" onclick="newStudioDocument('general')" class="px-3 py-2 rounded-lg bg-white border border-slate-300 text-slate-700 text-xs font-semibold hover:bg-slate-50 cursor-pointer"><i class="fa-regular fa-file-lines mr-1.5 text-slate-500"></i>General</button>
+                    <button type="button" onclick="newStudioDocument('blank')" class="px-3 py-2 rounded-lg bg-sk-royal text-white text-xs font-semibold hover:bg-blue-800 cursor-pointer"><i class="fa-solid fa-plus mr-1.5"></i>Blank</button>
+                </div>
+            </div>
+
+            <div class="grid grid-cols-1 xl:grid-cols-[320px_minmax(0,1fr)] gap-5 items-start">
+                <!-- Left: metadata + saved drafts -->
+                <div class="space-y-4 xl:sticky xl:top-4">
+                    <div class="bg-white border border-slate-200 rounded-xl shadow-sm p-4 studio-meta">
+                        <div class="flex items-center justify-between mb-3">
+                            <h3 class="text-sm font-display font-bold text-slate-900">Document details</h3>
+                            <span id="studioSaveStatus" class="text-[10px] font-semibold px-2 py-1 rounded bg-slate-100 text-slate-600">Not saved</span>
+                        </div>
+                        <div class="space-y-3">
+                            <div>
+                                <label for="studioTitle">Document title</label>
+                                <input id="studioTitle" type="text" placeholder="e.g. A Resolution..." oninput="markStudioDirty()" />
+                            </div>
+                            <div class="grid grid-cols-2 gap-3">
+                                <div>
+                                    <label for="studioDocType">Document type</label>
+                                    <select id="studioDocType" onchange="onStudioTypeChange()"></select>
+                                </div>
+                                <div>
+                                    <label for="studioFiscalYear">Fiscal year</label>
+                                    <input id="studioFiscalYear" type="text" value="2026" oninput="markStudioDirty()" />
+                                </div>
+                            </div>
+                            <div>
+                                <label for="studioRefNo">Reference no.</label>
+                                <input id="studioRefNo" type="text" placeholder="SK-2026-..." oninput="markStudioDirty()" class="font-mono" />
+                            </div>
+                            <div class="grid grid-cols-2 gap-3">
+                                <div>
+                                    <label for="studioDate">Date</label>
+                                    <input id="studioDate" type="date" value="2026-11-17" oninput="markStudioDirty()" />
+                                </div>
+                                <div>
+                                    <label for="studioCommittee">Committee</label>
+                                    <select id="studioCommittee" onchange="markStudioDirty()">
+                                        <option>Governance</option><option>Finance & Ways</option><option>Health</option><option>Education</option><option>Youth Development</option>
+                                    </select>
+                                </div>
+                            </div>
+                            <div>
+                                <label for="studioAuthor">Author / prepared by</label>
+                                <input id="studioAuthor" type="text" placeholder="Name" oninput="markStudioDirty()" />
+                            </div>
+                            <div>
+                                <label for="studioBudget">Budget (optional)</label>
+                                <input id="studioBudget" type="text" placeholder="e.g. 15,000.00 or N/A" oninput="markStudioDirty()" />
+                            </div>
+                            <div class="grid grid-cols-2 gap-3">
+                                <div>
+                                    <label for="studioOrientation">Page</label>
+                                    <select id="studioOrientation" onchange="applyStudioPageSettings()"><option value="portrait">A4 Portrait</option><option value="landscape">A4 Landscape</option></select>
+                                </div>
+                                <div>
+                                    <label for="studioMargins">Margins</label>
+                                    <select id="studioMargins" onchange="applyStudioPageSettings()"><option value="1in">Normal (1")</option><option value="0.75in">Narrow (0.75")</option><option value="1.25in">Wide (1.25")</option></select>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="mt-4 pt-4 border-t border-slate-100 flex flex-col gap-2">
+                            <button type="button" onclick="saveStudioDocument('Draft')" class="w-full px-3 py-2.5 rounded-lg bg-slate-900 hover:bg-slate-800 text-white text-xs font-bold cursor-pointer"><i class="fa-solid fa-floppy-disk mr-1.5"></i>Save Draft</button>
+                            <div class="grid grid-cols-2 gap-2">
+                                <button type="button" onclick="submitStudioDocumentForReview()" class="px-3 py-2 rounded-lg bg-sk-royal hover:bg-blue-800 text-white text-xs font-bold cursor-pointer"><i class="fa-solid fa-paper-plane mr-1.5"></i>Submit for Review</button>
+                                <button type="button" onclick="printStudioDocument()" class="px-3 py-2 rounded-lg bg-white border border-slate-300 hover:bg-slate-50 text-slate-700 text-xs font-bold cursor-pointer"><i class="fa-solid fa-print mr-1.5"></i>Print / PDF</button>
+                            </div>
+                            <p id="studioWorkflowNote" class="text-[11px] text-slate-500 leading-relaxed">Tip: Save as Draft, then submit for review. For revisions, open the record and use Studio to update and resubmit.</p>
+                        </div>
+                    </div>
+
+                    <div class="bg-white border border-slate-200 rounded-xl shadow-sm p-4">
+                        <div class="flex items-center justify-between mb-3">
+                            <h3 class="text-sm font-display font-bold text-slate-900">Saved studio documents</h3>
+                            <span id="studioSavedCount" class="text-[10px] font-mono text-slate-500">0</span>
+                        </div>
+                        <div id="studioSavedList" class="space-y-2 max-h-[280px] overflow-auto pr-1 text-xs text-slate-500">No saved studio documents yet.</div>
+                    </div>
+                </div>
+
+                <!-- Right: editor -->
+                <div class="bg-white border border-slate-200 rounded-xl shadow-sm overflow-hidden min-w-0">
+                    <div class="px-4 py-3 border-b border-slate-200 bg-slate-50/70 flex flex-col gap-3">
+                        <div class="flex items-center justify-between gap-3 flex-wrap">
+                            <div>
+                                <p class="text-[10px] font-bold text-slate-500 uppercase tracking-wider">Editor</p>
+                                <p class="text-xs text-slate-600">A4 document editor. What you type here is saved as the document content.</p>
+                            </div>
+                            <div class="flex items-center gap-2 text-[11px] text-slate-500">
+                                <span id="studioWordCount">0 words</span>
+                                <span class="text-slate-300">|</span>
+                                <span id="studioPageHint">A4 portrait</span>
+                            </div>
+                        </div>
+                        <div class="studio-toolbar">
+                            <button type="button" class="tb-btn" onclick="studioCmd('undo')" title="Undo"><i class="fa-solid fa-rotate-left"></i></button>
+                            <button type="button" class="tb-btn" onclick="studioCmd('redo')" title="Redo"><i class="fa-solid fa-rotate-right"></i></button>
+                            <span class="tb-sep"></span>
+                            <select id="studioFontFamily" onchange="studioCmd('fontName', this.value)" title="Font">
+                                <option value="Times New Roman" selected>Times New Roman</option>
+                                <option value="Georgia">Georgia</option>
+                                <option value="Arial">Arial</option>
+                                <option value="Calibri">Calibri</option>
+                            </select>
+                            <select id="studioFontSize" onchange="studioCmd('fontSize', this.value)" title="Size">
+                                <option value="2">Small</option>
+                                <option value="3" selected>Normal</option>
+                                <option value="4">Large</option>
+                                <option value="5">X-Large</option>
+                                <option value="6">Heading</option>
+                            </select>
+                            <span class="tb-sep"></span>
+                            <button type="button" class="tb-btn" onclick="studioCmd('bold')" title="Bold"><i class="fa-solid fa-bold"></i></button>
+                            <button type="button" class="tb-btn" onclick="studioCmd('italic')" title="Italic"><i class="fa-solid fa-italic"></i></button>
+                            <button type="button" class="tb-btn" onclick="studioCmd('underline')" title="Underline"><i class="fa-solid fa-underline"></i></button>
+                            <span class="tb-sep"></span>
+                            <button type="button" class="tb-btn" onclick="studioCmd('justifyLeft')" title="Align left"><i class="fa-solid fa-align-left"></i></button>
+                            <button type="button" class="tb-btn" onclick="studioCmd('justifyCenter')" title="Center"><i class="fa-solid fa-align-center"></i></button>
+                            <button type="button" class="tb-btn" onclick="studioCmd('justifyRight')" title="Align right"><i class="fa-solid fa-align-right"></i></button>
+                            <button type="button" class="tb-btn" onclick="studioCmd('justifyFull')" title="Justify"><i class="fa-solid fa-align-justify"></i></button>
+                            <span class="tb-sep"></span>
+                            <button type="button" class="tb-btn" onclick="studioCmd('insertUnorderedList')" title="Bulleted list"><i class="fa-solid fa-list-ul"></i></button>
+                            <button type="button" class="tb-btn" onclick="studioCmd('insertOrderedList')" title="Numbered list"><i class="fa-solid fa-list-ol"></i></button>
+                            <span class="tb-sep"></span>
+                            <button type="button" class="tb-btn" onclick="studioInsertTable()" title="Insert table"><i class="fa-solid fa-table"></i><span class="hidden sm:inline">Table</span></button>
+                            <button type="button" class="tb-btn" onclick="studioInsertPageBreak()" title="Page break"><i class="fa-solid fa-scissors"></i><span class="hidden sm:inline">Page break</span></button>
+                            <button type="button" class="tb-btn" onclick="studioCmd('removeFormat')" title="Clear formatting"><i class="fa-solid fa-eraser"></i></button>
+                        </div>
+                    </div>
+                    <div class="studio-page-wrap">
+                        <div id="studioPageFrame" class="studio-page" style="padding:1in;">
+                            <div id="studioDocHeader" class="mb-4 pb-3 border-b border-slate-300 text-[10pt] text-slate-500 flex items-start justify-between gap-4" contenteditable="false">
+                                <div>
+                                    <div class="font-bold text-slate-700">Sangguniang Kabataan ng Barangay Pugaan</div>
+                                    <div>Iligan City</div>
+                                </div>
+                                <div class="text-right">
+                                    <div id="studioHeaderRef" class="font-mono">SK-2026-___</div>
+                                    <div id="studioHeaderStatus">Draft</div>
+                                </div>
+                            </div>
+                            <div id="studioEditor" contenteditable="true" class="min-h-[8in] outline-none" oninput="markStudioDirty()" spellcheck="false">
+                                <p class="doc-center"><strong>Republic of the Philippines</strong><br>City of Iligan<br>Barangay Pugaan<br><strong>Sangguniang Kabataan</strong></p>
+                                <p class="doc-center" style="margin-top:24px;"><strong>DOCUMENT TITLE</strong></p>
+                                <p style="margin-top:24px;">Select a template above or start typing here.</p>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="px-4 py-2.5 border-t border-slate-200 bg-slate-50 text-[11px] text-slate-500 flex flex-wrap items-center justify-between gap-2">
+                        <span><i class="fa-solid fa-circle-info mr-1 text-slate-400"></i>Studio documents are saved in this browser demo (localStorage). The system does not replace physical signatures.</span>
+                        <button type="button" onclick="openSubmissionModal(null)" class="text-sk-royal hover:underline font-semibold cursor-pointer">Or upload an existing file</button>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- 5. COMPLIANCE & LEGAL BASIS -->
+        <section data-view="compliance" aria-hidden="true" class="view-panel hidden max-w-7xl mx-auto space-y-6">
                     <div class="bg-white rounded-xl p-5 border border-slate-200 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4">
                         <div>
                             <div class="text-xs text-slate-500 font-medium">
@@ -823,7 +1036,7 @@
                 3. History
             </button>
             <button type="button" data-drawer-tab="actions" onclick="switchInspectorTab('actions')" class="drawer-tab-btn px-2 py-2.5 text-center text-xs font-semibold border-b-2 border-transparent text-slate-600 hover:text-slate-900 whitespace-nowrap truncate cursor-pointer">
-                4. Action Console
+                <i class="fa-solid fa-clipboard-check mr-1.5"></i>Action
             </button>
         </div>
 
@@ -929,16 +1142,52 @@
                             <textarea id="formDescription" rows="3" required placeholder="Summarize legislative purpose, liquidation particulars, or transmittal scope..." class="w-full px-3 py-2 text-xs rounded-lg border border-slate-300 focus:border-sk-royal focus:outline-none"></textarea>
                         </div>
 
-                        <!-- Primary Document File Attachment -->
-                        <div class="p-3.5 rounded-lg border border-dashed border-slate-300 bg-slate-50 flex items-center justify-between gap-3">
-                            <div class="min-w-0">
-                                <div class="text-xs font-bold text-slate-800">Primary Document File (.PDF / .DOCX / .XLSX)</div>
-                                <div id="formPrimaryFileLabel" class="text-[11px] text-slate-500 font-mono truncate">Auto-named from Reference No. if not selected</div>
+                        <!-- Document Source: Upload or Document Studio -->
+                        <div class="p-3.5 rounded-lg border border-slate-200 bg-slate-50 space-y-3">
+                            <div class="flex items-center justify-between gap-2">
+                                <div class="text-xs font-bold text-slate-800">Document Source</div>
+                                <span class="text-[11px] text-slate-500">Upload a file or link a Document Studio draft</span>
                             </div>
-                            <label class="px-3 py-1.5 rounded-lg bg-white border border-slate-300 hover:border-sk-royal text-xs font-semibold text-slate-700 cursor-pointer shrink-0">
-                                <span>Select File</span>
-                                <input type="file" id="formPrimaryFileInput" onchange="handlePrimaryFileSelect(this)" class="hidden">
-                            </label>
+                            <div class="grid grid-cols-1 sm:grid-cols-2 gap-2" id="submissionSourceToggle">
+                                <label class="flex items-start gap-2.5 p-3 rounded-lg border border-slate-300 bg-white cursor-pointer hover:bg-slate-50">
+                                    <input type="radio" name="submissionSource" value="upload" checked onchange="setSubmissionSource('upload')" class="mt-0.5 text-sk-royal focus:ring-sk-royal">
+                                    <div>
+                                        <div class="text-xs font-semibold text-slate-800">Upload Existing File</div>
+                                        <div class="text-[11px] text-slate-500">Keep current upload flow (PDF/DOCX/XLSX).</div>
+                                    </div>
+                                </label>
+                                <label class="flex items-start gap-2.5 p-3 rounded-lg border border-slate-300 bg-white cursor-pointer hover:bg-slate-50">
+                                    <input type="radio" name="submissionSource" value="studio" onchange="setSubmissionSource('studio')" class="mt-0.5 text-sk-royal focus:ring-sk-royal">
+                                    <div>
+                                        <div class="text-xs font-semibold text-slate-800">Select Document from Document Studio</div>
+                                        <div class="text-[11px] text-slate-500">Use a saved Studio document (no duplicate record).</div>
+                                    </div>
+                                </label>
+                            </div>
+
+                            <div id="submissionUploadSourceWrap" class="flex items-center justify-between gap-3 p-3 rounded-lg border border-dashed border-slate-300 bg-white">
+                                <div class="min-w-0">
+                                    <div class="text-xs font-bold text-slate-800">Primary Document File (.PDF / .DOCX / .XLSX)</div>
+                                    <div id="formPrimaryFileLabel" class="text-[11px] text-slate-500 font-mono truncate">Auto-named from Reference No. if not selected</div>
+                                </div>
+                                <label class="px-3 py-1.5 rounded-lg bg-white border border-slate-300 hover:border-sk-royal text-xs font-semibold text-slate-700 cursor-pointer shrink-0">
+                                    <span>Select File</span>
+                                    <input type="file" id="formPrimaryFileInput" onchange="handlePrimaryFileSelect(this)" class="hidden">
+                                </label>
+                            </div>
+
+                            <div id="submissionStudioSourceWrap" class="hidden space-y-3">
+                                <div class="flex items-center gap-2">
+                                    <div class="relative flex-1">
+                                        <i class="fa-solid fa-magnifying-glass absolute left-3 top-1/2 -translate-y-1/2 text-slate-400 text-xs"></i>
+                                        <input id="studioDocSearch" type="text" oninput="renderStudioDocumentPicker()" placeholder="Search saved Studio documents..." class="w-full bg-white border border-slate-300 text-slate-800 text-xs rounded-lg pl-8 pr-3 py-2 outline-none focus:border-sk-royal">
+                                    </div>
+                                    <button type="button" onclick="switchView('studio'); closeAllModals(); newStudioDocument('blank');" class="px-3 py-2 rounded-lg border border-slate-300 bg-white text-xs font-semibold text-slate-700 hover:bg-slate-50">New in Studio</button>
+                                </div>
+                                <div id="studioDocPickerList" class="max-h-48 overflow-auto space-y-2 pr-1"></div>
+                                <div id="selectedStudioDocSummary" class="p-3 rounded-lg border border-slate-200 bg-white text-xs text-slate-500">No Document Studio document selected.</div>
+                                <p class="text-[11px] text-slate-500">Only eligible Studio documents are selectable (draft/for-revision owned by you, not already in review/approved/archived). Selecting one links the existing record; no duplicate is created.</p>
+                            </div>
                         </div>
                     </div>
 
@@ -1369,11 +1618,326 @@
         let selectedWorkspaceDocIds = new Set();
         let formDraftAttachments = {}; // { requirement_id: { checked: boolean, file_name: string, file_size: string } }
         let formSelectedPrimaryFile = null;
+        let submissionSource = 'upload'; // 'upload' | 'studio'
+        let selectedStudioDocIdForSubmission = null;
 
+        // --- DOCUMENT STUDIO ---
+        let studioCurrentDocId = null;
+        let studioDirty = false;
+        let studioAutosaveTimer = null;
+
+        function studioEditorEl() { return document.getElementById('studioEditor'); }
+        function studioMeta() {
+            return {
+                title: (document.getElementById('studioTitle')?.value || '').trim(),
+                document_type_id: document.getElementById('studioDocType')?.value || 'DT-COMM',
+                ref_no: (document.getElementById('studioRefNo')?.value || '').trim(),
+                fiscal_year: (document.getElementById('studioFiscalYear')?.value || '2026').trim(),
+                date_submitted: document.getElementById('studioDate')?.value || '2026-11-17',
+                committee: document.getElementById('studioCommittee')?.value || 'Governance',
+                author_name: (document.getElementById('studioAuthor')?.value || '').trim(),
+                budget: (document.getElementById('studioBudget')?.value || '').trim() || 'N/A',
+                orientation: document.getElementById('studioOrientation')?.value || 'portrait',
+                margins: document.getElementById('studioMargins')?.value || '1in',
+                content_html: studioEditorEl()?.innerHTML || ''
+            };
+        }
+        function setStudioSaveStatus(text, tone) {
+            const el = document.getElementById('studioSaveStatus'); if (!el) return;
+            el.textContent = text;
+            el.className = 'text-[10px] font-semibold px-2 py-1 rounded ' + (tone==='ok' ? 'bg-emerald-100 text-emerald-800' : tone==='warn' ? 'bg-amber-100 text-amber-800' : 'bg-slate-100 text-slate-600');
+        }
+        function markStudioDirty() {
+            studioDirty = true;
+            setStudioSaveStatus(studioCurrentDocId ? 'Unsaved changes' : 'Not saved', 'warn');
+            syncStudioHeader();
+            updateStudioWordCount();
+            clearTimeout(studioAutosaveTimer);
+            studioAutosaveTimer = setTimeout(() => { if (studioDirty) saveStudioDocument('Draft', { silent:true, autosave:true }); }, 2500);
+        }
+        function updateStudioWordCount() {
+            const el = studioEditorEl(); const out = document.getElementById('studioWordCount'); if (!el || !out) return;
+            const text = (el.innerText || '').trim();
+            const words = text ? text.split(/\s+/).length : 0;
+            out.textContent = words + ' word' + (words === 1 ? '' : 's');
+        }
+        function syncStudioHeader() {
+            const meta = studioMeta();
+            const ref = document.getElementById('studioHeaderRef'); if (ref) ref.textContent = meta.ref_no || 'SK-2026-___';
+            const hint = document.getElementById('studioPageHint'); if (hint) hint.textContent = 'A4 ' + meta.orientation;
+        }
+        function applyStudioPageSettings() {
+            const frame = document.getElementById('studioPageFrame'); if (!frame) return;
+            const o = document.getElementById('studioOrientation')?.value || 'portrait';
+            const m = document.getElementById('studioMargins')?.value || '1in';
+            frame.classList.toggle('landscape', o === 'landscape');
+            frame.style.padding = m;
+            syncStudioHeader();
+            markStudioDirty();
+        }
+        function studioFocus() { const el = studioEditorEl(); if (el) el.focus(); }
+        function studioCmd(command, value = null) { studioFocus(); document.execCommand(command, false, value); markStudioDirty(); }
+        function studioInsertTable() {
+            const rows = Math.max(2, Math.min(12, parseInt(prompt('Number of rows (including header):', '4') || '0', 10)));
+            const cols = Math.max(2, Math.min(8, parseInt(prompt('Number of columns:', '4') || '0', 10)));
+            if (!rows || !cols) return;
+            let html = '<table><thead><tr>';
+            for (let c=0;c<cols;c++) html += `<th>Header ${c+1}</th>`;
+            html += '</tr></thead><tbody>';
+            for (let r=1;r<rows;r++) { html += '<tr>'; for (let c=0;c<cols;c++) html += '<td>&nbsp;</td>'; html += '</tr>'; }
+            html += '</tbody></table><p></p>';
+            studioFocus(); document.execCommand('insertHTML', false, html); markStudioDirty();
+        }
+        function studioInsertPageBreak() { studioFocus(); document.execCommand('insertHTML', false, '<div class="page-break" contenteditable="false">— Page break —</div><p></p>'); markStudioDirty(); }
+        function ensureStudioDocTypeOptions() {
+            const sel = document.getElementById('studioDocType'); if (!sel || sel.options.length) return;
+            sel.innerHTML = db.document_types.map(dt => `<option value="${dt.document_type_id}">${escapeHtml(dt.name)}</option>`).join('');
+        }
+        function suggestStudioRefNo() {
+            const typeId = document.getElementById('studioDocType')?.value || 'DT-COMM';
+            const dt = getDocTypeById(typeId);
+            const fy = (document.getElementById('studioFiscalYear')?.value || '2026').trim();
+            const n = String((db.documents.length + 1 + Math.floor(Math.random()*9))).padStart(3,'0');
+            return `${dt.code_prefix}-${fy}-${n}`;
+        }
+        function onStudioTypeChange() {
+            if (!studioCurrentDocId) {
+                const ref = document.getElementById('studioRefNo');
+                if (ref && (!ref.value || /-\d{3}$/.test(ref.value))) ref.value = suggestStudioRefNo();
+            }
+            markStudioDirty();
+        }
+
+
+        function studioTemplateHTML(templateKey, meta) {
+            const fy = escapeHtml(meta.fiscal_year || '2026');
+            const ref = escapeHtml(meta.ref_no || 'SK-____-____-___');
+            const title = escapeHtml(meta.title || '[Document Title]');
+            const author = escapeHtml(meta.author_name || '__________________________');
+            const committee = escapeHtml(meta.committee || '________________');
+            const date = escapeHtml(meta.date_submitted || '2026-__-__');
+            const council = escapeHtml(db.council_title || 'Sangguniang Kabataan ng Barangay Pugaan');
+            const header = `<p class="doc-center"><strong>Republic of the Philippines</strong><br>Region X (Northern Mindanao)<br>City of Iligan<br>Barangay Pugaan<br><strong>${council}</strong></p><p class="doc-center muted">Office of the Sangguniang Kabataan</p><hr style="border:0;border-top:1px solid #334155;margin:12px 0 18px;">`;
+            if (templateKey === 'resolution') {
+                return header + `<p class="doc-right"><strong>${ref}</strong></p><h1>RESOLUTION NO. ____</h1><p class="doc-center"><strong>Series of ${fy}</strong></p><h2 class="doc-center" style="text-transform:uppercase;">${title.toUpperCase().includes('RESOLUTION') ? title : 'A RESOLUTION ' + title.toUpperCase()}</h2>
+<p><strong>WHEREAS</strong>, the Sangguniang Kabataan of Barangay Pugaan recognizes the need to [state the purpose or issue];</p>
+<p><strong>WHEREAS</strong>, [state relevant facts, legal basis, consultation, or committee recommendation];</p>
+<p><strong>WHEREAS</strong>, [state why the action is necessary and beneficial to the youth of Barangay Pugaan];</p>
+<p><strong>NOW, THEREFORE</strong>, on motion of ______________________, duly seconded, be it:</p>
+<p><strong>RESOLVED</strong>, as it is hereby resolved, to [state the main action approved by the council];</p>
+<p><strong>RESOLVED FURTHER</strong>, that copies of this resolution be furnished to concerned offices for their information and appropriate action.</p>
+<p><strong>APPROVED</strong> this ${date} at Barangay Pugaan, Iligan City.</p>
+<table style="border:0;margin-top:28px;"><tbody><tr style="border:0"><td style="border:0;width:50%;padding:12px 8px;vertical-align:bottom;"><p class="doc-center"><strong>${author}</strong><br>${committee}<br>Proponent / Prepared By</p></td><td style="border:0;width:50%;padding:12px 8px;vertical-align:bottom;"><p class="doc-center"><strong>HON. K. A. MACAPAGAL</strong><br>SK Chairperson<br>Presiding Officer</p></td></tr></tbody></table>
+<p style="margin-top:24px;"><strong>ATTESTED BY:</strong></p><p class="doc-center" style="margin-top:36px;"><strong>HON. J. M. DELA CRUZ</strong><br>SK Secretary</p>`;
+            }
+            if (templateKey === 'annual_budget') {
+                return header + `<p class="doc-right"><strong>${ref}</strong></p><h1>ANNUAL BARANGAY YOUTH INVESTMENT PROGRAM (ABYIP)</h1><p class="doc-center"><strong>Fiscal Year ${fy}</strong></p>
+<p><strong>Program Title:</strong> ${title}</p><p><strong>Committee:</strong> ${committee} &nbsp;&nbsp; <strong>Prepared by:</strong> ${author} &nbsp;&nbsp; <strong>Date:</strong> ${date}</p>
+<p><strong>Objective:</strong> [State the annual youth development objective and target beneficiaries.]</p>
+<h2>Budget Allocation Matrix</h2>
+<table><thead><tr><th>PPA / Project</th><th>Description</th><th>Target Date</th><th>Responsible Person</th><th>Amount (PHP)</th></tr></thead><tbody>
+<tr><td>1. [Program/Project]</td><td>[Brief description]</td><td>[Month/Quarter]</td><td>[Name/Committee]</td><td style="text-align:right;">0.00</td></tr>
+<tr><td>2. [Program/Project]</td><td>[Brief description]</td><td>[Month/Quarter]</td><td>[Name/Committee]</td><td style="text-align:right;">0.00</td></tr>
+<tr><td>3. [Program/Project]</td><td>[Brief description]</td><td>[Month/Quarter]</td><td>[Name/Committee]</td><td style="text-align:right;">0.00</td></tr>
+<tr><td colspan="4" style="text-align:right;"><strong>TOTAL</strong></td><td style="text-align:right;"><strong>0.00</strong></td></tr>
+</tbody></table>
+<p><strong>Certification:</strong> We certify that the above projects and activities are aligned with the youth development priorities of Barangay Pugaan and are subject to existing budgeting and accounting rules.</p>
+<table style="border:0;margin-top:28px;"><tbody><tr style="border:0"><td style="border:0;width:50%;padding:12px 8px;"><p class="doc-center"><strong>${author}</strong><br>Prepared By</p></td><td style="border:0;width:50%;padding:12px 8px;"><p class="doc-center"><strong>HON. K. A. MACAPAGAL</strong><br>SK Chairperson / Approved By</p></td></tr></tbody></table>`;
+            }
+            if (templateKey === 'quarterly_budget') {
+                return header + `<p class="doc-right"><strong>${ref}</strong></p><h1>QUARTERLY BUDGET / UTILIZATION REPORT</h1><p class="doc-center"><strong>Fiscal Year ${fy} — [1st/2nd/3rd/4th] Quarter</strong></p>
+<p><strong>Title:</strong> ${title}</p><p><strong>Committee:</strong> ${committee} &nbsp;&nbsp; <strong>Prepared by:</strong> ${author} &nbsp;&nbsp; <strong>Date:</strong> ${date}</p>
+<h2>Summary of Allocations and Utilization</h2>
+<table><thead><tr><th>PPA / Item</th><th>Approved Budget</th><th>Obligations / Expenses</th><th>Balance</th><th>Remarks</th></tr></thead><tbody>
+<tr><td>[Item 1]</td><td style="text-align:right;">0.00</td><td style="text-align:right;">0.00</td><td style="text-align:right;">0.00</td><td>[Remarks]</td></tr>
+<tr><td>[Item 2]</td><td style="text-align:right;">0.00</td><td style="text-align:right;">0.00</td><td style="text-align:right;">0.00</td><td>[Remarks]</td></tr>
+<tr><td>[Item 3]</td><td style="text-align:right;">0.00</td><td style="text-align:right;">0.00</td><td style="text-align:right;">0.00</td><td>[Remarks]</td></tr>
+<tr><td><strong>TOTAL</strong></td><td style="text-align:right;"><strong>0.00</strong></td><td style="text-align:right;"><strong>0.00</strong></td><td style="text-align:right;"><strong>0.00</strong></td><td></td></tr>
+</tbody></table>
+<p><strong>Notes / Justification:</strong> [Explain variances, unutilized balances, or adjustments.]</p>
+<table style="border:0;margin-top:28px;"><tbody><tr style="border:0"><td style="border:0;width:50%;padding:12px 8px;"><p class="doc-center"><strong>${author}</strong><br>Prepared By</p></td><td style="border:0;width:50%;padding:12px 8px;"><p class="doc-center"><strong>HON. K. A. MACAPAGAL</strong><br>SK Chairperson</p></td></tr></tbody></table>`;
+            }
+            return header + `<p class="doc-right"><strong>${ref}</strong></p><p><strong>Date:</strong> ${date}</p><p><strong>To:</strong> [Recipient / Office]</p><p><strong>Subject:</strong> ${title}</p>
+<p style="margin-top:18px;">Dear [Recipient],</p>
+<p class="doc-justify">[Start writing your document here. This is an editable template. Replace placeholders with the correct details for Barangay Pugaan.]</p>
+<p class="doc-justify">[Add more paragraphs, lists, or tables as needed.]</p>
+<p>Respectfully,</p><p style="margin-top:36px;"><strong>${author}</strong><br>${committee}<br>${council}</p>`;
+        }
+
+        function newStudioDocument(templateKey = 'blank') {
+            const perms = ROLE_PERMISSIONS[currentRole];
+            if (!perms.canCreate && !perms.canEditDraft) { showToast('Switch to an officer/treasurer/admin demo role to create documents.', 'warning'); return; }
+            ensureStudioDocTypeOptions();
+            studioCurrentDocId = null; studioDirty = false;
+            const typeMap = { resolution:'DT-RES', annual_budget:'DT-ABYIP', quarterly_budget:'DT-FIN', general:'DT-COMM', blank:'DT-COMM' };
+            document.getElementById('studioDocType').value = typeMap[templateKey] || 'DT-COMM';
+            document.getElementById('studioFiscalYear').value = currentFiscalYear === 'ALL' ? '2026' : currentFiscalYear;
+            document.getElementById('studioDate').value = '2026-11-17';
+            document.getElementById('studioCommittee').value = (templateKey === 'annual_budget' || templateKey === 'quarterly_budget') ? 'Finance & Ways' : 'Governance';
+            document.getElementById('studioAuthor').value = ROLE_PERMISSIONS[currentRole].full_name || '';
+            document.getElementById('studioBudget').value = '';
+            document.getElementById('studioRefNo').value = suggestStudioRefNo();
+            const defaultTitles = { resolution:'A Resolution [State Purpose]', annual_budget:'FY 2026 Annual Barangay Youth Investment Program', quarterly_budget:'Quarterly Budget Utilization Report', general:'[Document Subject]', blank:'Untitled SK Document' };
+            document.getElementById('studioTitle').value = defaultTitles[templateKey] || 'Untitled SK Document';
+            document.getElementById('studioOrientation').value = (templateKey === 'annual_budget' || templateKey === 'quarterly_budget') ? 'landscape' : 'portrait';
+            document.getElementById('studioMargins').value = '1in';
+            applyStudioPageSettings();
+            studioEditorEl().innerHTML = templateKey === 'blank'
+                ? `<p class="doc-center"><strong>Republic of the Philippines</strong><br>City of Iligan<br>Barangay Pugaan<br><strong>${escapeHtml(db.council_title || 'Sangguniang Kabataan ng Barangay Pugaan')}</strong></p><p class="doc-center muted">Office of the Sangguniang Kabataan</p><hr style="border:0;border-top:1px solid #334155;margin:12px 0 18px;"><p class="doc-right"><strong>${escapeHtml(document.getElementById('studioRefNo').value)}</strong></p><p><strong>Date:</strong> ${escapeHtml(document.getElementById('studioDate').value)}</p><p><strong>Subject:</strong> ${escapeHtml(document.getElementById('studioTitle').value)}</p><p style="margin-top:18px;">[Start writing here...]</p>`
+                : studioTemplateHTML(templateKey, studioMeta());
+            document.getElementById('studioHeaderRef').textContent = document.getElementById('studioRefNo').value;
+            document.getElementById('studioHeaderStatus').textContent = 'Draft';
+            document.getElementById('studioWorkflowNote').innerHTML = '<strong>New document:</strong> Template loaded. Save as Draft, then submit for review when ready.';
+            setStudioSaveStatus('New document (not saved)', 'warn');
+            renderStudioSavedList();
+            if (currentView !== 'studio') switchView('studio');
+            updateStudioWordCount();
+            showToast('Template loaded in Document Studio.', 'success');
+        }
+
+        function openStudioDocument(docId) {
+            const doc = db.documents.find(d => d.document_id === docId);
+            if (!doc) { showToast('Document not found.', 'warning'); return; }
+            ensureStudioDocTypeOptions();
+            studioCurrentDocId = doc.document_id; studioDirty = false;
+            document.getElementById('studioTitle').value = doc.title || '';
+            document.getElementById('studioDocType').value = doc.document_type_id || 'DT-COMM';
+            document.getElementById('studioRefNo').value = doc.ref_no || '';
+            document.getElementById('studioFiscalYear').value = doc.fiscal_year || '2026';
+            document.getElementById('studioDate').value = doc.date_submitted || '2026-11-17';
+            document.getElementById('studioCommittee').value = doc.committee || 'Governance';
+            document.getElementById('studioAuthor').value = doc.author_name || '';
+            document.getElementById('studioBudget').value = (doc.budget && doc.budget !== 'N/A') ? doc.budget : '';
+            document.getElementById('studioOrientation').value = doc.page_orientation || 'portrait';
+            document.getElementById('studioMargins').value = doc.page_margins || '1in';
+            applyStudioPageSettings();
+            studioEditorEl().innerHTML = doc.content_html || studioTemplateHTML('general', doc);
+            document.getElementById('studioHeaderRef').textContent = doc.ref_no || '';
+            document.getElementById('studioHeaderStatus').textContent = doc.status || 'Draft';
+            const note = document.getElementById('studioWorkflowNote');
+            if (doc.status === 'For Revision') note.innerHTML = '<strong class="text-rose-700">For Revision:</strong> ' + escapeHtml((([...db.reviews].filter(r=>r.document_id===doc.document_id).pop()||{}).remarks) || 'Revise the document, then save and resubmit.');
+            else if (doc.status === 'For Review') note.innerHTML = '<strong class="text-amber-700">For Review:</strong> This document is in the review queue.';
+            else if (doc.status === 'Approved' || doc.status === 'Archived') note.innerHTML = '<strong class="text-emerald-700">' + escapeHtml(doc.status) + ':</strong> Finalized record. Editing is available but review state is controlled by the workflow.';
+            else note.innerHTML = '<strong>Draft:</strong> Continue editing, save, or submit for review when complete.';
+            setStudioSaveStatus('Loaded: ' + (doc.ref_no || 'document'), 'ok');
+            renderStudioSavedList(); updateStudioWordCount();
+            if (currentView !== 'studio') switchView('studio');
+        }
+
+        function renderStudioSavedList() {
+            const list = document.getElementById('studioSavedList'); const count = document.getElementById('studioSavedCount');
+            if (!list) return;
+            const docs = db.documents.filter(d => d.content_html || d.editor_mode === 'studio').slice(0, 20);
+            if (count) count.textContent = docs.length;
+            if (!docs.length) { list.innerHTML = '<div class="p-3 rounded-lg bg-slate-50 border border-slate-200 text-slate-500">No saved studio documents yet. Choose a template to start.</div>'; return; }
+            list.innerHTML = docs.map(d => `<button type="button" onclick="openStudioDocument('${d.document_id}')" class="w-full text-left p-3 rounded-lg border ${studioCurrentDocId===d.document_id ? 'border-sk-royal bg-blue-50/50' : 'border-slate-200 hover:bg-slate-50'} cursor-pointer"><div class="flex items-center justify-between gap-2"><span class="font-mono font-semibold text-sk-royal truncate">${escapeHtml(d.ref_no)}</span><span class="text-[10px] px-1.5 py-0.5 rounded bg-slate-100 text-slate-600 shrink-0">${escapeHtml(d.status)}</span></div><div class="font-semibold text-slate-800 mt-1 line-clamp-2">${escapeHtml(d.title || 'Untitled')}</div><div class="text-[10px] text-slate-400 mt-1">${escapeHtml(d.date_submitted || '')} · v${d.current_version || 1}.0</div></button>`).join('');
+        }
+
+        function ensureMandatoryAttachmentsForDoc(doc) {
+            const reqs = getRequirementsForType(doc.document_type_id).filter(r => r.is_mandatory);
+            reqs.forEach(r => {
+                const exists = db.document_requirements.find(dr => dr.document_id === doc.document_id && dr.requirement_id === r.requirement_id && dr.file_name);
+                if (!exists) db.document_requirements.push({ doc_req_id: 'DR-' + Date.now() + '-' + Math.random().toString(36).slice(2,6), document_id: doc.document_id, requirement_id: r.requirement_id, file_name: (doc.ref_no || 'DOC').replace(/[^a-zA-Z0-9-]/g,'_') + '_editor_content.html', file_size: 'Editor', uploaded_at: (doc.date_submitted || '2026-11-17') + ' 09:00' });
+            });
+        }
+
+        function saveStudioDocument(targetStatus = 'Draft', opts = {}) {
+            const meta = studioMeta();
+            const roleInfo = ROLE_PERMISSIONS[currentRole];
+            if (!meta.title) { if (!opts.silent) showToast('Please enter a document title.', 'warning'); return null; }
+            if (!meta.ref_no) { if (!opts.silent) showToast('Please enter a reference number.', 'warning'); return null; }
+            if (!meta.author_name) meta.author_name = roleInfo.full_name;
+            if (studioCurrentDocId) { if (!roleInfo.canEditDraft && !opts.autosave) { showToast('Your demo role cannot edit this document.', 'warning'); return null; } }
+            else { if (!roleInfo.canCreate) { if (!opts.silent) showToast('Your demo role cannot create documents.', 'warning'); return null; } }
+            let doc = studioCurrentDocId ? db.documents.find(d => d.document_id === studioCurrentDocId) : null;
+            const isNew = !doc;
+            if (isNew) {
+                doc = { document_id: 'DOC-' + Date.now(), ref_no: meta.ref_no, title: meta.title, document_type_id: meta.document_type_id, committee: meta.committee, uploaded_by: roleInfo.user_id, author_name: meta.author_name, budget: meta.budget, status: 'Draft', fiscal_year: meta.fiscal_year, date_submitted: meta.date_submitted, description: (studioEditorEl().innerText || '').trim().slice(0, 280), primary_file_name: meta.ref_no.replace(/[^a-zA-Z0-9-]/g,'_') + '_draft.html', primary_file_size: 'Editor', signed_copy_file: null, current_version: 1, content_html: meta.content_html, editor_mode: 'studio', page_orientation: meta.orientation, page_margins: meta.margins };
+                db.documents.unshift(doc);
+                db.document_versions.push({ version_id: 'VER-' + Date.now(), document_id: doc.document_id, version_number: '1.0', file_path: doc.primary_file_name, file_size: 'Editor', revision_remarks: 'Initial draft created in Document Studio.', uploaded_by: roleInfo.full_name, uploaded_at: meta.date_submitted });
+                studioCurrentDocId = doc.document_id;
+            } else {
+                Object.assign(doc, { ref_no: meta.ref_no, title: meta.title, document_type_id: meta.document_type_id, committee: meta.committee, author_name: meta.author_name, budget: meta.budget, fiscal_year: meta.fiscal_year, date_submitted: meta.date_submitted, description: (studioEditorEl().innerText || '').trim().slice(0, 280) || doc.description, content_html: meta.content_html, editor_mode: 'studio', page_orientation: meta.orientation, page_margins: meta.margins, primary_file_name: meta.ref_no.replace(/[^a-zA-Z0-9-]/g,'_') + '_v' + (doc.current_version||1) + '.html' });
+            }
+            ensureMandatoryAttachmentsForDoc(doc);
+            const comp = computeCompletenessForDoc(doc);
+            let finalStatus = doc.status || 'Draft';
+            if (targetStatus === 'For Review') {
+                if (!comp.isComplete) { finalStatus = 'Draft'; if (!opts.silent) showToast('Completeness gate: saved as Draft because required checklist items are missing.', 'warning'); }
+                else { finalStatus = 'For Review'; if (doc.status !== 'For Review') db.notifications.unshift({ notification_id: 'NOTIF-' + Date.now(), user_id: 'USR-CHAIR', target_role: 'SKReviewer', document_id: doc.document_id, message: `${doc.ref_no} (${(doc.title||'').slice(0,40)}...) submitted for review from Document Studio.`, is_read: false, created_at: 'Just now' }); }
+            } else if (targetStatus === 'Resubmit') {
+                if (doc.status !== 'For Revision' && doc.status !== 'Draft') { finalStatus = doc.status; }
+                else if (!comp.isComplete) { finalStatus = 'For Revision'; if (!opts.silent) showToast('Complete required items before resubmitting.', 'warning'); }
+                else {
+                    doc.current_version = (Number(doc.current_version)||1) + 1;
+                    doc.primary_file_name = meta.ref_no.replace(/[^a-zA-Z0-9-]/g,'_') + '_v' + doc.current_version + '.html';
+                    db.document_versions.push({ version_id: 'VER-' + Date.now(), document_id: doc.document_id, version_number: doc.current_version + '.0', file_path: doc.primary_file_name, file_size: 'Editor', revision_remarks: 'Revised in Document Studio and resubmitted for review.', uploaded_by: roleInfo.full_name, uploaded_at: meta.date_submitted });
+                    finalStatus = 'For Review';
+                    db.notifications.unshift({ notification_id: 'NOTIF-' + Date.now(), user_id: 'USR-CHAIR', target_role: 'SKReviewer', document_id: doc.document_id, message: `Revised v${doc.current_version}.0 submitted from Document Studio for ${doc.ref_no}.`, is_read: false, created_at: 'Just now' });
+                }
+            } else {
+                finalStatus = (doc.status === 'For Review' || doc.status === 'Approved' || doc.status === 'Archived' || doc.status === 'Submitted to DILG/LYDO') ? doc.status : 'Draft';
+            }
+            doc.status = finalStatus;
+            document.getElementById('studioHeaderRef').textContent = doc.ref_no;
+            document.getElementById('studioHeaderStatus').textContent = doc.status;
+            studioDirty = false; saveDatabase(); refreshAllViews(); renderStudioSavedList();
+            setStudioSaveStatus((opts.autosave ? 'Autosaved' : 'Saved') + ' • ' + new Date().toLocaleTimeString([], {hour:'2-digit', minute:'2-digit'}), 'ok');
+            if (!opts.silent) showToast(`${doc.ref_no} saved (${doc.status}).`, 'success');
+            return doc;
+        }
+
+        function submitStudioDocumentForReview() {
+            const doc = studioCurrentDocId ? db.documents.find(d => d.document_id === studioCurrentDocId) : null;
+            const roleInfo = ROLE_PERMISSIONS[currentRole];
+            if (doc && doc.status === 'For Revision') {
+                if (!roleInfo.canUploadRevision) { showToast('Switch to an officer/treasurer/admin demo role to resubmit revisions.', 'warning'); return; }
+                saveStudioDocument('Resubmit'); return;
+            }
+            if (!roleInfo.canSubmitForReview) { showToast('Your demo role cannot submit documents for review.', 'warning'); return; }
+            saveStudioDocument('For Review');
+        }
+
+        function printStudioDocument() {
+            const meta = studioMeta();
+            const content = studioEditorEl()?.innerHTML || '';
+            const win = window.open('', '_blank');
+            if (!win) { showToast('Popup blocked. Allow popups to export/print.', 'warning'); return; }
+            const styles = `@page{size:A4 ${meta.orientation};margin:0;}body{margin:0;font-family:"Times New Roman",Georgia,serif;color:#0f172a;}.page{width:${meta.orientation==='landscape'?'11.69in':'8.27in'};min-height:${meta.orientation==='landscape'?'8.27in':'11.69in'};padding:${meta.margins};box-sizing:border-box;}h1{font-size:16pt;text-align:center;margin:0 0 .25em;}h2{font-size:13pt;margin:1em 0 .35em;}h3{font-size:12pt;margin:.8em 0 .25em;}p{margin:0 0 .75em;line-height:1.6;}table{width:100%;border-collapse:collapse;margin:.75em 0;font-size:11pt;}th,td{border:1px solid #334155;padding:6px 8px;vertical-align:top;}th{background:#f1f5f9;}.doc-center{text-align:center;}.doc-right{text-align:right;}.doc-justify{text-align:justify;}.muted{color:#475569;}.page-break{page-break-before:always;border-top:1px dashed #999;margin:12px 0;}.header,.footer{font-size:9pt;color:#64748b;display:flex;justify-content:space-between;}.header{border-bottom:1px solid #cbd5e1;padding-bottom:6px;margin-bottom:16px;}.footer{border-top:1px solid #cbd5e1;padding-top:6px;margin-top:18px;}`;
+            win.document.write(`<!doctype html><html><head><meta charset="utf-8"><title>${escapeHtml(meta.ref_no || 'SK Document')}</title><style>${styles}</style></head><body><div class="page"><div class="header"><span>${escapeHtml(db.council_title || 'SK Barangay Pugaan')}</span><span>${escapeHtml(meta.ref_no || '')}</span></div>${content}<div class="footer"><span>Barangay Pugaan, Iligan City</span><span>${escapeHtml(meta.date_submitted || '')}</span></div></div><scr` + `ipt>window.onload=()=>window.print();</scr` + `ipt></body></html>`);
+            win.document.close();
+        }
+
+        function openDocInStudio(docId) {
+            const doc = db.documents.find(d => d.document_id === docId); if (!doc) return;
+            if (doc.content_html || doc.editor_mode === 'studio') { openStudioDocument(docId); return; }
+            ensureStudioDocTypeOptions();
+            studioCurrentDocId = doc.document_id; studioDirty = false;
+            document.getElementById('studioTitle').value = doc.title || '';
+            document.getElementById('studioDocType').value = doc.document_type_id || 'DT-COMM';
+            document.getElementById('studioRefNo').value = doc.ref_no || '';
+            document.getElementById('studioFiscalYear').value = doc.fiscal_year || '2026';
+            document.getElementById('studioDate').value = doc.date_submitted || '2026-11-17';
+            document.getElementById('studioCommittee').value = doc.committee || 'Governance';
+            document.getElementById('studioAuthor').value = doc.author_name || '';
+            document.getElementById('studioBudget').value = (doc.budget && doc.budget !== 'N/A') ? doc.budget : '';
+            document.getElementById('studioOrientation').value = doc.page_orientation || 'portrait';
+            document.getElementById('studioMargins').value = doc.page_margins || '1in';
+            applyStudioPageSettings();
+            studioEditorEl().innerHTML = studioTemplateHTML('general', doc).replace('[Start writing your document here. This is an editable template. Replace placeholders with the correct details for Barangay Pugaan.]', escapeHtml(doc.description || 'Imported from existing record. Edit this content to create a studio-managed version.')).replace('[Add more paragraphs, lists, or tables as needed.]', `<strong>Reference:</strong> ${escapeHtml(doc.ref_no)}<br><strong>Status:</strong> ${escapeHtml(doc.status)}<br><strong>Original file:</strong> ${escapeHtml(doc.primary_file_name || 'N/A')}`);
+            document.getElementById('studioHeaderRef').textContent = doc.ref_no || '';
+            document.getElementById('studioHeaderStatus').textContent = doc.status || 'Draft';
+            document.getElementById('studioWorkflowNote').innerHTML = '<strong>Imported record:</strong> This existing record was not created in Studio. Saving will attach editable Studio content to the same record/workflow.';
+            setStudioSaveStatus('Loaded existing record (not yet saved as studio content)', 'warn');
+            renderStudioSavedList(); updateStudioWordCount();
+            if (currentView !== 'studio') switchView('studio');
+        }
         // --- BOOTSTRAP ---
         window.addEventListener('DOMContentLoaded', () => {
             loadDatabase();
             populateCategoryDropdowns();
+            const savedRole = localStorage.getItem('sk_pugaan_demo_role');
+            if (savedRole && ROLE_PERMISSIONS[savedRole]) currentRole = savedRole;
             syncHeaderAndRoleUI();
             switchView('dashboard');
 
@@ -1673,7 +2237,8 @@
         }
 
         function renderNotificationsUI() {
-            const unread = db.notifications.filter(n => !n.is_read).length;
+            const visibleNotifs = db.notifications.filter(n => !n.target_role || n.target_role === currentRole || (currentRole === 'SystemAdmin'));
+            const unread = visibleNotifs.filter(n => !n.is_read).length;
             const badge = document.getElementById('unreadNotifCountBadge');
             badge.textContent = unread;
             badge.style.display = unread > 0 ? 'flex' : 'none';
@@ -1681,12 +2246,12 @@
             const listEl = document.getElementById('notificationDropdownList');
             if (!listEl) return;
 
-            if (db.notifications.length === 0) {
-                listEl.innerHTML = `<div class="p-6 text-center text-slate-400">No workflow notifications</div>`;
+            if (visibleNotifs.length === 0) {
+                listEl.innerHTML = `<div class="p-6 text-center text-slate-400">No notifications for this role.</div>`;
                 return;
             }
 
-            listEl.innerHTML = db.notifications.map(n => `
+            listEl.innerHTML = visibleNotifs.map(n => `
                 <div onclick="handleNotificationClick('${n.notification_id}', '${n.document_id || ''}')" class="p-3.5 hover:bg-slate-50 cursor-pointer transition-colors flex items-start justify-between gap-3 ${!n.is_read ? 'bg-blue-50/40' : ''}">
                     <div class="space-y-1 min-w-0">
                         <div class="flex items-center gap-1.5 text-[11px] text-slate-500">
@@ -1715,7 +2280,7 @@
         }
 
         function markAllNotificationsRead() {
-            db.notifications.forEach(n => { n.is_read = true; });
+            db.notifications.forEach(n => { if (!n.target_role || n.target_role === currentRole || currentRole === 'SystemAdmin') n.is_read = true; });
             saveDatabase();
             renderNotificationsUI();
         }
@@ -1736,6 +2301,7 @@
             renderDashboardView();
             renderWorkspaceView();
             renderReviewQueueView();
+            if (document.getElementById('studioSavedList')) renderStudioSavedList();
             renderComplianceView();
             renderTransmittalView();
         }
@@ -2340,6 +2906,18 @@
 
             // --- 1. OVERVIEW & METADATA SUB-TAB ---
             const overviewEl = document.getElementById('drawerPanel-overview');
+            const hasStudioContent = !!(doc.content_html && String(doc.content_html).trim());
+            const docPreviewHtml = hasStudioContent
+                ? `<div class="border border-slate-200 rounded-lg bg-slate-100 p-3 overflow-auto max-h-[520px]">
+                        <div class="mx-auto bg-white border border-slate-300 shadow-sm text-slate-900" style="max-width:800px;padding:24px;font-family:'Times New Roman',Georgia,serif;font-size:11pt;line-height:1.6;">
+                            ${doc.content_html}
+                        </div>
+                   </div>
+                   <p class="text-[11px] text-slate-500 mt-2"><i class="fa-solid fa-circle-info mr-1 text-slate-400"></i>Showing the saved Document Studio content. Use “Open in Document Studio” to edit.</p>`
+                : `<div class="p-4 rounded-lg border border-dashed border-slate-300 bg-slate-50 text-xs text-slate-600 space-y-2">
+                        <p class="font-semibold text-slate-700">No Document Studio content saved for this record yet.</p>
+                        <p>Use <span class="font-semibold">Open in Document Studio</span> to create/edit the actual document content from a template, then save it. The reviewer will see it here.</p>
+                   </div>`;
             overviewEl.innerHTML = `
                 <div class="space-y-4">
                     <div class="p-4 rounded-xl bg-slate-50 border border-slate-200 grid grid-cols-2 gap-3 text-xs">
@@ -2357,7 +2935,7 @@
                         </div>
                         <div>
                             <div class="text-[11px] text-slate-400 font-medium">Committee &amp; Allocation</div>
-                            <div class="font-semibold text-slate-800 mt-0.5">${escapeHtml(doc.committee)} · <span class="font-mono">${escapeHtml(doc.budget || 'N/A')}</span></div>
+                            <div class="font-semibold text-slate-800 mt-0.5">${escapeHtml(doc.committee)} • <span class="font-mono">${escapeHtml(doc.budget || 'N/A')}</span></div>
                         </div>
                         <div class="col-span-2">
                             <div class="text-[11px] text-slate-400 font-medium">Sponsored / Uploaded By</div>
@@ -2365,49 +2943,69 @@
                         </div>
                     </div>
 
-                    <div class="space-y-1.5">
-                        <h4 class="text-xs font-bold text-slate-700">Executive Summary / Abstract</h4>
-                        <p class="text-xs text-slate-700 leading-relaxed bg-white p-3.5 rounded-lg border border-slate-200 whitespace-pre-line">${escapeHtml(doc.description)}</p>
+                    <div class="rounded-lg border border-slate-200 bg-white">
+                        <div class="px-3.5 py-3 flex items-center justify-between text-xs font-semibold text-slate-700 border-b border-slate-100">
+                            <span><i class="fa-regular fa-rectangle-list mr-2 text-slate-400"></i>Details &amp; file info</span>
+                        </div>
+                        <div class="px-3.5 py-3.5 space-y-3">
+                            <div class="space-y-1.5">
+                                <h4 class="text-xs font-bold text-slate-700">Executive Summary / Abstract</h4>
+                                <p class="text-xs text-slate-700 leading-relaxed bg-slate-50 p-3.5 rounded-lg border border-slate-200 whitespace-pre-line">${escapeHtml(doc.description || 'No summary provided.')}</p>
+                            </div>
+                            <div class="space-y-2">
+                                <h4 class="text-xs font-bold text-slate-700">Digital File &amp; Physical Signature Status</h4>
+                                <div class="p-3 rounded-lg border border-slate-200 bg-white flex items-center justify-between text-xs">
+                                    <div class="flex items-center gap-2.5 min-w-0">
+                                        <i class="fa-regular fa-file-lines text-sk-royal text-base"></i>
+                                        <div class="min-w-0">
+                                            <div class="font-mono font-bold text-slate-900 truncate">${escapeHtml(doc.primary_file_name || 'No file')}</div>
+                                            <div class="text-[11px] text-slate-500 font-mono">Primary Working File • ${escapeHtml(doc.primary_file_size || '—')} • v${doc.current_version || 1}.0</div>
+                                        </div>
+                                    </div>
+                                    <span class="text-xs font-semibold text-emerald-700 shrink-0">Logged</span>
+                                </div>
+
+                                <div class="p-3 rounded-lg border ${doc.signed_copy_file ? 'border-emerald-200 bg-emerald-50/50' : 'border-dashed border-slate-300 bg-slate-50'} flex items-center justify-between text-xs">
+                                    <div class="flex items-center gap-2.5 min-w-0">
+                                        <i class="fa-solid fa-file-signature ${doc.signed_copy_file ? 'text-emerald-700' : 'text-slate-400'} text-base"></i>
+                                        <div class="min-w-0">
+                                            <div class="font-mono font-bold ${doc.signed_copy_file ? 'text-emerald-900' : 'text-slate-600'} truncate">
+                                                ${doc.signed_copy_file ? escapeHtml(doc.signed_copy_file) : 'Wet-Signed Final Copy (.PDF) Not Yet Uploaded'}
+                                            </div>
+                                            <div class="text-[11px] text-slate-500">
+                                                ${doc.signed_copy_file ? 'Executed physical signature verified and archived' : 'Required after Chairperson approval to transition to Completed & Archived'}
+                                            </div>
+                                        </div>
+                                    </div>
+                                    ${!doc.signed_copy_file ? `
+                                        <button type="button" onclick="switchInspectorTab('actions')" class="text-xs font-bold text-sk-royal hover:underline shrink-0 cursor-pointer">
+                                            Upload Scan
+                                        </button>
+                                    ` : `<span class="text-xs font-bold text-emerald-700 shrink-0">Archived</span>`}
+                                </div>
+                            </div>
+                        </div>
                     </div>
 
-                    <div class="space-y-2">
-                        <h4 class="text-xs font-bold text-slate-700">Digital File &amp; Physical Signature Status</h4>
-                        <div class="p-3 rounded-lg border border-slate-200 bg-white flex items-center justify-between text-xs">
-                            <div class="flex items-center gap-2.5 min-w-0">
-                                <i class="fa-regular fa-file-pdf text-sk-crimson text-base"></i>
-                                <div class="min-w-0">
-                                    <div class="font-mono font-bold text-slate-900 truncate">${escapeHtml(doc.primary_file_name)}</div>
-                                    <div class="text-[11px] text-slate-500 font-mono">Primary Working File · ${escapeHtml(doc.primary_file_size)} · v${doc.current_version}.0</div>
-                                </div>
-                            </div>
-                            <span class="text-xs font-semibold text-emerald-700 shrink-0">Logged</span>
+                    <div class="space-y-1.5">
+                        <div class="flex items-center justify-between gap-2">
+                            <h4 class="text-xs font-bold text-slate-700">Document overview (for review)</h4>
+                            <span class="text-[10px] px-2 py-0.5 rounded ${hasStudioContent ? 'bg-emerald-100 text-emerald-700' : 'bg-slate-100 text-slate-600'} font-semibold">${hasStudioContent ? 'Studio document' : 'No studio content'}</span>
                         </div>
-
-                        <div class="p-3 rounded-lg border ${doc.signed_copy_file ? 'border-emerald-200 bg-emerald-50/50' : 'border-dashed border-slate-300 bg-slate-50'} flex items-center justify-between text-xs">
-                            <div class="flex items-center gap-2.5 min-w-0">
-                                <i class="fa-solid fa-file-signature ${doc.signed_copy_file ? 'text-emerald-700' : 'text-slate-400'} text-base"></i>
-                                <div class="min-w-0">
-                                    <div class="font-mono font-bold ${doc.signed_copy_file ? 'text-emerald-900' : 'text-slate-600'} truncate">
-                                        ${doc.signed_copy_file ? escapeHtml(doc.signed_copy_file) : 'Wet-Signed Final Copy (.PDF) Not Yet Uploaded'}
-                                    </div>
-                                    <div class="text-[11px] text-slate-500">
-                                        ${doc.signed_copy_file ? 'Executed physical signature verified and archived' : 'Required after Chairperson approval to transition to Completed & Archived'}
-                                    </div>
-                                </div>
-                            </div>
-                            ${!doc.signed_copy_file ? `
-                                <button type="button" onclick="switchInspectorTab('actions')" class="text-xs font-bold text-sk-royal hover:underline shrink-0 cursor-pointer">
-                                    Upload Scan →
-                                </button>
-                            ` : `<span class="text-xs font-bold text-emerald-700 shrink-0">Archived</span>`}
-                        </div>
+                        ${docPreviewHtml}
                     </div>
 
                     <div class="pt-2 flex flex-wrap items-center justify-between gap-2">
-                        <button type="button" onclick="printCurrentInspectedDocument()" class="px-3.5 py-2 rounded-lg bg-sk-navy hover:bg-slate-800 text-white text-xs font-semibold flex items-center gap-2 cursor-pointer">
-                            <i class="fa-solid fa-print text-sk-gold"></i>
-                            <span>Printable Official Preview</span>
-                        </button>
+                        <div class="flex flex-wrap gap-2">
+                            <button type="button" onclick="openDocInStudio('${doc.document_id}')" class="px-3.5 py-2 rounded-lg bg-sk-royal hover:bg-blue-800 text-white text-xs font-semibold flex items-center gap-2 cursor-pointer">
+                                <i class="fa-solid fa-file-pen"></i>
+                                <span>Open in Document Studio</span>
+                            </button>
+                            <button type="button" onclick="printCurrentInspectedDocument()" class="px-3.5 py-2 rounded-lg bg-slate-800 hover:bg-slate-700 text-white text-xs font-semibold flex items-center gap-2 cursor-pointer">
+                                <i class="fa-solid fa-print text-sk-gold"></i>
+                                <span>Print / Save PDF</span>
+                            </button>
+                        </div>
                         ${perms.canEditDraft ? `
                             <button type="button" onclick="openSubmissionModal('${doc.document_id}')" class="px-3.5 py-2 rounded-lg border border-slate-300 hover:bg-slate-100 text-slate-700 text-xs font-semibold cursor-pointer">
                                 Edit Metadata &amp; Attachments
@@ -2639,6 +3237,8 @@
             const roleInfo = ROLE_PERMISSIONS[currentRole];
 
             if (action === 'SUBMIT_FOR_REVIEW') {
+                if (!roleInfo.canSubmitForReview) { showToast('Your current demo role cannot submit documents for review.', 'warning'); return; }
+                if (doc.status !== 'Draft') { showToast('Only Draft documents can be submitted for review. Use "Upload Revision" for revised records.', 'warning'); return; }
                 if (!comp.isComplete) {
                     showToast('Cannot submit for review: Missing mandatory requirements.', 'warning');
                     return;
@@ -2655,6 +3255,8 @@
                 });
                 showToast(`${doc.ref_no} submitted to Chairperson Review Queue!`, 'success');
             } else if (action === 'UPLOAD_REVISION') {
+                if (!roleInfo.canUploadRevision) { showToast('Your current demo role cannot upload revisions.', 'warning'); return; }
+                if (doc.status !== 'For Revision' && doc.status !== 'Draft') { showToast('Upload a revision only when the document is marked "For Revision" (or Draft).', 'warning'); return; }
                 if (!comp.isComplete) {
                     showToast('Attach all mandatory requirements before uploading a revised version.', 'warning');
                     return;
@@ -2689,6 +3291,7 @@
                     showToast('Switch role to SK Reviewer / Chairperson to request revisions.', 'warning');
                     return;
                 }
+                if (doc.status !== 'For Review') { showToast('Only documents that are "For Review" can be returned for revision.', 'warning'); return; }
                 const remarks = (document.getElementById('consoleReviewerRemarksInput')?.value || '').trim();
                 if (!remarks) {
                     showToast('Mandatory remarks are required when requesting a revision.', 'warning');
@@ -2720,6 +3323,7 @@
                     showToast('Switch role to SK Reviewer / Chairperson to approve documents.', 'warning');
                     return;
                 }
+                if (doc.status !== 'For Review') { showToast('Only documents that are "For Review" can be approved.', 'warning'); return; }
                 const remarks = (document.getElementById('consoleReviewerRemarksInput')?.value || '').trim() ||
                     'Verified compliant with DILG/LYDO requirements. Approved for physical wet signature.';
                 doc.status = 'Approved';
@@ -2743,6 +3347,7 @@
                 });
                 showToast(`${doc.ref_no} Approved! Now awaiting final wet-signed PDF upload.`, 'success');
             } else if (action === 'ARCHIVE_SIGNED') {
+                if (!roleInfo.canUploadSignedCopy) { showToast('Your current demo role cannot archive signed copies.', 'warning'); return; }
                 if (doc.status !== 'Approved' && doc.status !== 'Submitted to DILG/LYDO') {
                     showToast('Document must be Approved before uploading wet-signed final copy.', 'warning');
                     return;
@@ -2792,6 +3397,9 @@
         // SMART COMPLETENESS GATEKEEPER & SUBMISSION MODAL
         // =======================================================================
         function openSubmissionModal(editDocId = null) {
+            const perms = ROLE_PERMISSIONS[currentRole];
+            if (editDocId && !perms.canEditDraft) { showToast('Your current demo role cannot edit records.', 'warning'); return; }
+            if (!editDocId && !perms.canCreate) { showToast('Your current demo role cannot create new submissions.', 'warning'); return; }
             closeAllModals();
             formSelectedPrimaryFile = null;
             formDraftAttachments = {};
@@ -2840,6 +3448,11 @@
             }
 
             renderFormChecklistUI();
+            // reset source UI
+            const search = document.getElementById('studioDocSearch'); if (search) search.value = '';
+            setSubmissionSource('upload');
+            renderStudioDocumentPicker();
+            renderSelectedStudioDocSummary();
             modal.classList.remove('hidden');
         }
 
@@ -2947,6 +3560,139 @@
             }
         }
 
+        function setSubmissionSource(source) {
+            submissionSource = source === 'studio' ? 'studio' : 'upload';
+            const uploadWrap = document.getElementById('submissionUploadSourceWrap');
+            const studioWrap = document.getElementById('submissionStudioSourceWrap');
+            if (uploadWrap) uploadWrap.classList.toggle('hidden', submissionSource !== 'upload');
+            if (studioWrap) studioWrap.classList.toggle('hidden', submissionSource !== 'studio');
+            document.querySelectorAll('input[name="submissionSource"]').forEach(r => { r.checked = (r.value === submissionSource); });
+            if (submissionSource === 'studio') {
+                renderStudioDocumentPicker();
+            } else {
+                // keep selected studio id? clear when switching away from studio for new submissions
+                const editId = document.getElementById('formEditDocId')?.value;
+                if (!editId) { selectedStudioDocIdForSubmission = null; renderSelectedStudioDocSummary(); }
+            }
+        }
+
+        function replaceDocumentRequirements(docId, typeId, dateSubmitted) {
+            // Replace requirement attachment records for a document using the current formDraftAttachments state.
+            db.document_requirements = (db.document_requirements || []).filter(dr => dr.document_id !== docId);
+            const reqs = getRequirementsForType(typeId);
+            const refNo = (db.documents.find(d=>d.document_id===docId)?.ref_no) || 'SK-DOC';
+            reqs.forEach((r, idx) => {
+                const state = formDraftAttachments[r.requirement_id];
+                if (state && state.checked) {
+                    db.document_requirements.push({
+                        doc_req_id: 'DR-' + Date.now() + '-' + Math.random().toString(36).slice(2,7) + '-' + idx,
+                        document_id: docId,
+                        requirement_id: r.requirement_id,
+                        file_name: state.file_name || `${refNo}_Req${idx+1}.pdf`,
+                        file_size: state.file_size || '420 KB',
+                        uploaded_at: (dateSubmitted || '2026-11-17') + ' 09:00'
+                    });
+                }
+            });
+        }
+
+        function getSelectableStudioDocsForSubmission() {
+            const roleInfo = ROLE_PERMISSIONS[currentRole];
+            const q = (document.getElementById('studioDocSearch')?.value || '').trim().toLowerCase();
+            return db.documents
+                .filter(d => d.editor_mode === 'studio' || d.content_html)
+                .filter(d => {
+                    // only allow linking docs the user can reasonably submit/edit in this demo
+                    if (currentRole === 'SystemAdmin') return true;
+                    if (roleInfo.canCreate || roleInfo.canEditDraft) return d.uploaded_by === roleInfo.user_id || d.author_name === roleInfo.full_name || d.status === 'Draft' || d.status === 'For Revision';
+                    return false;
+                })
+                .filter(d => !q || `${d.ref_no} ${d.title} ${d.status} ${d.document_type_id}`.toLowerCase().includes(q))
+                .sort((a,b) => (b.date_submitted||'').localeCompare(a.date_submitted||''));
+        }
+
+        function renderStudioDocumentPicker() {
+            const list = document.getElementById('studioDocPickerList');
+            if (!list) return;
+            const docs = getSelectableStudioDocsForSubmission();
+            if (!docs.length) {
+                list.innerHTML = '<div class="p-3 rounded-lg border border-slate-200 bg-white text-xs text-slate-500">No saved Document Studio documents found. Create one in Document Studio first.</div>';
+                renderSelectedStudioDocSummary();
+                return;
+            }
+            list.innerHTML = docs.map(d => {
+                const selectable = (d.status === 'Draft' || d.status === 'For Revision');
+                const selected = selectedStudioDocIdForSubmission === d.document_id;
+                const reason = selectable ? '' : (d.status === 'For Review' ? 'Already in review' : d.status === 'Approved' ? 'Already approved' : d.status === 'Archived' ? 'Archived' : 'Not selectable');
+                return `
+                    <button type="button" ${selectable ? `onclick="selectStudioDocumentForSubmission('${d.document_id}')"` : 'disabled'} class="w-full text-left p-3 rounded-lg border ${selected ? 'border-sk-royal bg-blue-50/50' : 'border-slate-200 bg-white'} ${selectable ? 'hover:bg-slate-50 cursor-pointer' : 'opacity-60 cursor-not-allowed'}">
+                        <div class="flex items-center justify-between gap-2">
+                            <span class="font-mono font-semibold text-sk-royal truncate">${escapeHtml(d.ref_no)}</span>
+                            <span class="text-[10px] px-1.5 py-0.5 rounded ${selectable ? 'bg-emerald-100 text-emerald-700' : 'bg-slate-100 text-slate-600'}">${escapeHtml(selectable ? d.status : reason)}</span>
+                        </div>
+                        <div class="font-semibold text-slate-800 mt-1 line-clamp-1">${escapeHtml(d.title || 'Untitled')}</div>
+                        <div class="text-[10px] text-slate-400 mt-1">${escapeHtml(getDocTypeById(d.document_type_id).name)} · ${escapeHtml(d.date_submitted || '')} · v${d.current_version || 1}.0</div>
+                    </button>`;
+            }).join('');
+            renderSelectedStudioDocSummary();
+        }
+
+        function selectStudioDocumentForSubmission(docId) {
+            const doc = db.documents.find(d => d.document_id === docId);
+            if (!doc) return;
+            if (!(doc.status === 'Draft' || doc.status === 'For Revision')) {
+                showToast('Only Draft or For Revision Studio documents can be selected for submission.', 'warning');
+                return;
+            }
+            selectedStudioDocIdForSubmission = doc.document_id;
+            submissionSource = 'studio';
+            // Prefill form from the selected studio document (reuses existing record)
+            document.getElementById('formDocTypeId').value = doc.document_type_id || 'DT-COMM';
+            document.getElementById('formRefNo').value = doc.ref_no || '';
+            document.getElementById('formTitle').value = doc.title || '';
+            document.getElementById('formCommittee').value = doc.committee || 'Governance';
+            document.getElementById('formFiscalYear').value = doc.fiscal_year || (currentFiscalYear === 'ALL' ? '2026' : currentFiscalYear);
+            document.getElementById('formDateSubmitted').value = doc.date_submitted || '2026-11-17';
+            document.getElementById('formAuthorName').value = doc.author_name || ROLE_PERMISSIONS[currentRole].full_name;
+            document.getElementById('formBudgetAmount').value = (doc.budget && doc.budget !== 'N/A') ? doc.budget : '';
+            document.getElementById('formDescription').value = doc.description || '';
+            document.getElementById('formPrimaryFileLabel').textContent = `${doc.primary_file_name || (doc.ref_no + '_studio.html')} (Document Studio)`;
+            // load existing checklist attachments for this doc into draft state
+            formDraftAttachments = {};
+            const reqs = getRequirementsForType(doc.document_type_id);
+            const existing = getDocAttachments(doc.document_id);
+            const map = {}; existing.forEach(a => { map[a.requirement_id] = a; });
+            reqs.forEach((r, idx) => {
+                formDraftAttachments[r.requirement_id] = {
+                    checked: Boolean(map[r.requirement_id]),
+                    file_name: map[r.requirement_id]?.file_name || `${doc.ref_no}_Req${idx + 1}.pdf`,
+                    file_size: map[r.requirement_id]?.file_size || '420 KB'
+                };
+            });
+            // if no attachments exist, default to checked (studio content is the main doc) so user can adjust
+            if (!existing.length) {
+                reqs.forEach((r, idx) => { formDraftAttachments[r.requirement_id] = { checked:true, file_name: `${doc.ref_no}_Req${idx+1}.pdf`, file_size: `${320 + idx*95} KB` }; });
+            }
+            renderFormChecklistUI();
+            renderStudioDocumentPicker();
+            showToast(`Selected Studio document ${doc.ref_no}. It will be linked (no duplicate).`, 'info');
+        }
+
+        function renderSelectedStudioDocSummary() {
+            const el = document.getElementById('selectedStudioDocSummary');
+            if (!el) return;
+            const doc = db.documents.find(d => d.document_id === selectedStudioDocIdForSubmission);
+            if (!doc) { el.innerHTML = 'No Document Studio document selected.'; el.className = 'p-3 rounded-lg border border-slate-200 bg-white text-xs text-slate-500'; return; }
+            el.className = 'p-3 rounded-lg border border-emerald-200 bg-emerald-50/40 text-xs text-slate-700';
+            el.innerHTML = `<div class="flex items-start justify-between gap-2"><div><div class="font-semibold text-emerald-800">Linked Studio document</div><div class="font-mono text-[11px] mt-0.5">${escapeHtml(doc.ref_no)} · v${doc.current_version || 1}.0</div><div class="mt-1">${escapeHtml(doc.title || '')}</div></div><button type="button" onclick="clearSelectedStudioDocumentForSubmission()" class="text-[11px] font-semibold text-slate-500 hover:text-slate-800 underline">Clear</button></div>`;
+        }
+
+        function clearSelectedStudioDocumentForSubmission() {
+            selectedStudioDocIdForSubmission = null;
+            renderStudioDocumentPicker();
+            renderSelectedStudioDocSummary();
+        }
+
         function handlePrimaryFileSelect(input) {
             if (input.files && input.files[0]) {
                 const f = input.files[0];
@@ -2961,7 +3707,12 @@
 
         function handleSubmissionFormSubmit(event) {
             event.preventDefault();
-            const editDocId = document.getElementById('formEditDocId').value;
+            const perms = ROLE_PERMISSIONS[currentRole];
+            const editDocIdCheck = document.getElementById('formEditDocId').value;
+            if (editDocIdCheck && !perms.canEditDraft) { showToast('Your current demo role cannot edit records.', 'warning'); return; }
+            if (!editDocIdCheck && !perms.canCreate) { showToast('Your current demo role cannot create submissions.', 'warning'); return; }
+            const editDocId = editDocIdCheck;
+            const intent = document.getElementById('formSubmitIntent').value || 'Draft';
             const typeId = document.getElementById('formDocTypeId').value;
             const refNo = document.getElementById('formRefNo').value.trim();
             const title = document.getElementById('formTitle').value.trim();
@@ -2971,6 +3722,51 @@
             const authorName = document.getElementById('formAuthorName').value.trim();
             const budget = document.getElementById('formBudgetAmount').value.trim() || 'N/A';
             const description = document.getElementById('formDescription').value.trim();
+
+            // Studio-linked submission: reuse existing studio document record (no duplicate)
+            if (submissionSource === 'studio' && !editDocId) {
+                const studioDoc = db.documents.find(d => d.document_id === selectedStudioDocIdForSubmission);
+                if (!studioDoc) { showToast('Select a Document Studio document first (or switch to Upload Existing File).', 'warning'); return; }
+                if (!(studioDoc.status === 'Draft' || studioDoc.status === 'For Revision')) { showToast('Selected Studio document is not eligible for submission.', 'warning'); return; }
+                const roleInfo = ROLE_PERMISSIONS[currentRole];
+                // update metadata from form
+                studioDoc.document_type_id = typeId;
+                studioDoc.ref_no = refNo;
+                studioDoc.title = title;
+                studioDoc.committee = committee;
+                studioDoc.fiscal_year = fiscalYear;
+                studioDoc.date_submitted = dateSubmitted;
+                studioDoc.author_name = authorName;
+                studioDoc.budget = budget;
+                studioDoc.description = description;
+                studioDoc.primary_file_name = studioDoc.primary_file_name || (refNo.replace(/[^a-zA-Z0-9-]/g,'_') + '_studio.html');
+                studioDoc.primary_file_size = studioDoc.primary_file_size || 'Editor';
+                studioDoc.editor_mode = studioDoc.editor_mode || 'studio';
+                // replace/attach requirements based on form selection
+                replaceDocumentRequirements(studioDoc.document_id, typeId, dateSubmitted);
+                // Enforce completeness for review
+                const comp = computeCompletenessForDoc(studioDoc);
+                let finalStatus = intent;
+                if (intent === 'For Review' && !comp.isComplete) {
+                    finalStatus = (studioDoc.status === 'For Revision') ? 'For Revision' : 'Draft';
+                    showToast('Completeness gate: saved but not submitted because required checklist items are missing.', 'warning');
+                } else if (intent === 'For Review') {
+                    if (!roleInfo.canSubmitForReview) { showToast('Your current demo role cannot submit documents for review.', 'warning'); return; }
+                    finalStatus = 'For Review';
+                    if (studioDoc.status !== 'For Review') {
+                        db.notifications.unshift({ notification_id: 'NOTIF-' + Date.now(), user_id: 'USR-CHAIR', target_role: 'SKReviewer', document_id: studioDoc.document_id, message: `${studioDoc.ref_no} (${(studioDoc.title||'').slice(0,40)}...) submitted for review from New Submission.`, is_read: false, created_at: 'Just now' });
+                    }
+                } else {
+                    finalStatus = (studioDoc.status === 'For Revision') ? 'For Revision' : 'Draft';
+                }
+                studioDoc.status = finalStatus;
+                saveDatabase();
+                closeAllModals();
+                refreshAllViews();
+                openInspectorDrawer(studioDoc.document_id, 'overview');
+                showToast(`${studioDoc.ref_no} linked from Document Studio (${studioDoc.status}).`, 'success');
+                return;
+            }
 
             if (!refNo || !title || !authorName || !description) {
                 showToast('Please complete all required fields.', 'warning');
@@ -3200,59 +3996,47 @@
             const reqs = getRequirementsForType(doc.document_type_id);
             const attachments = getDocAttachments(doc.document_id);
             const attachedSet = new Set(attachments.map(a => a.requirement_id));
-
+            const hasStudioContent = !!(doc.content_html && String(doc.content_html).trim());
             const surface = document.getElementById('activePrintSurface');
-            surface.innerHTML = `
-                <div class="max-w-3xl mx-auto p-6 border-2 border-slate-900 space-y-6 text-slate-900">
-                    <div class="text-center border-b-2 border-slate-900 pb-4 space-y-0.5">
-                        <p class="text-xs font-bold uppercase tracking-widest">Republic of the Philippines</p>
-                        <p class="text-xs font-semibold uppercase tracking-wider">Region X (Northern Mindanao) · City of Iligan</p>
-                        <h1 class="text-base font-extrabold uppercase pt-1">${escapeHtml(db.council_title)}</h1>
-                        <p class="text-xs font-bold uppercase">Official Sangguniang Kabataan Record Sheet</p>
-                    </div>
 
-                    <div class="grid grid-cols-2 gap-3 text-xs border border-slate-400 p-3">
-                        <div><strong>Reference No.:</strong> <span class="font-mono">${escapeHtml(doc.ref_no)}</span></div>
-                        <div><strong>Date Submitted:</strong> <span class="font-mono">${escapeHtml(doc.date_submitted)} (FY ${escapeHtml(doc.fiscal_year)})</span></div>
-                        <div><strong>Category:</strong> ${escapeHtml(dt.name)}</div>
-                        <div><strong>Committee &amp; Budget:</strong> ${escapeHtml(doc.committee)} · ${escapeHtml(doc.budget || 'N/A')}</div>
-                        <div><strong>Lifecycle Status:</strong> ${escapeHtml(doc.status)} (v${doc.current_version}.0)</div>
-                        <div><strong>Wet-Signed Archive:</strong> ${escapeHtml(doc.signed_copy_file || 'Pending Physical Signature')}</div>
-                    </div>
-
-                    <div class="space-y-1">
-                        <div class="text-[11px] font-bold uppercase text-slate-600">Subject / Official Title</div>
-                        <h2 class="text-base font-bold">${escapeHtml(doc.title)}</h2>
-                    </div>
-
-                    <div class="space-y-1">
-                        <div class="text-[11px] font-bold uppercase text-slate-600">Executive Summary / Abstract</div>
-                        <p class="text-xs leading-relaxed whitespace-pre-line border border-slate-300 p-3">${escapeHtml(doc.description)}</p>
-                    </div>
-
-                    <div class="space-y-1.5">
-                        <div class="text-[11px] font-bold uppercase text-slate-600">Verified Mandatory DILG / LYDO Requirements Checklist</div>
-                        <ul class="space-y-1 text-xs">
-                            ${reqs.map(r => `
-                                <li>[${attachedSet.has(r.requirement_id) ? 'X' : ' '}] ${escapeHtml(r.requirement_name)}</li>
-                            `).join('')}
-                        </ul>
-                    </div>
-
-                    <div class="grid grid-cols-2 gap-8 pt-8 border-t border-slate-400 text-xs">
-                        <div>
-                            <p class="font-semibold">Prepared &amp; Sponsored By:</p>
-                            <p class="font-bold uppercase mt-6 underline">${escapeHtml(doc.author_name)}</p>
-                            <p class="text-[11px]">Sangguniang Kabataan Council, Barangay Pugaan</p>
+            if (hasStudioContent) {
+                // Print the actual Document Studio content (the document itself)
+                surface.innerHTML = `
+                    <div style="max-width:8.27in;margin:0 auto;padding:0.6in;font-family:'Times New Roman',Georgia,serif;font-size:12pt;line-height:1.6;color:#0f172a;">
+                        <div style="font-size:9pt;color:#64748b;display:flex;justify-content:space-between;border-bottom:1px solid #cbd5e1;padding-bottom:6px;margin-bottom:16px;">
+                            <span>${escapeHtml(db.council_title || 'SK Barangay Pugaan')}</span>
+                            <span>${escapeHtml(doc.ref_no || '')} • v${doc.current_version || 1}.0</span>
                         </div>
-                        <div>
-                            <p class="font-semibold">Attested &amp; Approved By:</p>
-                            <p class="font-bold uppercase mt-6 underline">HON. K. A. MACAPAGAL</p>
-                            <p class="text-[11px]">SK Chairperson, Barangay Pugaan, Iligan City</p>
+                        ${doc.content_html}
+                        <div style="font-size:9pt;color:#64748b;display:flex;justify-content:space-between;border-top:1px solid #cbd5e1;padding-top:6px;margin-top:18px;">
+                            <span>Barangay Pugaan, Iligan City</span>
+                            <span>${escapeHtml(doc.date_submitted || '')} • ${escapeHtml(doc.status || '')}</span>
                         </div>
                     </div>
-                </div>
-            `;
+                `;
+            } else {
+                // Fallback for records without Studio content: simple record summary (not a template document)
+                surface.innerHTML = `
+                    <div style="max-width:800px;margin:0 auto;padding:24px;font-family:Arial,sans-serif;color:#0f172a;font-size:12px;line-height:1.5;">
+                        <div style="border-bottom:2px solid #0f172a;padding-bottom:10px;margin-bottom:14px;">
+                            <div style="font-size:11px;font-weight:700;text-transform:uppercase;">${escapeHtml(db.council_title || 'Sangguniang Kabataan')}</div>
+                            <div style="font-size:18px;font-weight:700;margin-top:4px;">${escapeHtml(doc.title || '')}</div>
+                            <div style="margin-top:4px;color:#475569;">${escapeHtml(doc.ref_no || '')} • ${escapeHtml(dt.name || '')} • ${escapeHtml(doc.status || '')} • v${doc.current_version || 1}.0</div>
+                        </div>
+                        <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-bottom:14px;">
+                            <div><strong>Date Submitted:</strong> ${escapeHtml(doc.date_submitted || '')} (FY ${escapeHtml(doc.fiscal_year || '')})</div>
+                            <div><strong>Committee/Budget:</strong> ${escapeHtml(doc.committee || '')} / ${escapeHtml(doc.budget || 'N/A')}</div>
+                            <div><strong>Author:</strong> ${escapeHtml(doc.author_name || '')}</div>
+                            <div><strong>Signed Copy:</strong> ${escapeHtml(doc.signed_copy_file || 'Pending physical signature')}</div>
+                        </div>
+                        <div style="margin-bottom:14px;"><strong>Summary</strong><div style="margin-top:4px;white-space:pre-line;border:1px solid #cbd5e1;padding:10px;border-radius:6px;">${escapeHtml(doc.description || 'No summary provided.')}</div></div>
+                        <div><strong>Mandatory requirements</strong>
+                            <ul style="margin:6px 0 0 18px;padding:0;">${reqs.map(r => `<li>[${attachedSet.has(r.requirement_id) ? 'X' : ' '}] ${escapeHtml(r.requirement_name)}</li>`).join('')}</ul>
+                        </div>
+                        <div style="margin-top:18px;font-size:10px;color:#64748b;">No Document Studio content saved for this record. Open in Document Studio to create the actual document.</div>
+                    </div>
+                `;
+            }
             surface.classList.remove('hidden');
             window.print();
             surface.classList.add('hidden');

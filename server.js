@@ -38,10 +38,10 @@ const isMainModule =
 
 if (process.env.NODE_ENV !== 'production' && !process.env.VERCEL && isMainModule) {
   const PORT = Number(process.env.PORT) || 3000;
-  const HOST = '0.0.0.0';
+  const HOST = process.env.HOST || '127.0.0.1';
 
   app.listen(PORT, HOST, () => {
-    console.log(`SK Pugaan DMS server listening on http://${HOST}:${PORT}`);
+    console.log(`SK Pugaan DMS server running at http://localhost:${PORT}`);
   });
 }
 
