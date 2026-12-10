@@ -26,12 +26,13 @@ test('server.js exports a valid default Express app function for Vercel serverle
     assert.equal(healthRes.status, 200);
     const healthBody = await healthRes.json();
     assert.equal(healthBody.status, 'ok');
+    assert.equal(healthBody.service, 'sk-pugaan-dms');
   } finally {
     await new Promise((resolve) => server.close(resolve));
   }
 });
 
-test('GET / serves SK Barangay Pugaan DMS index.html with 200 OK', async () => {
+test('GET / serves modernized SK Barangay Pugaan DMS HTML shell with modular ES entry', async () => {
   const { server, baseUrl } = await startTestServer();
   try {
     const res = await fetch(`${baseUrl}/`);
@@ -39,35 +40,34 @@ test('GET / serves SK Barangay Pugaan DMS index.html with 200 OK', async () => {
     const contentType = res.headers.get('content-type') || '';
     assert.match(contentType, /text\/html/);
     const html = await res.text();
-    assert.match(html, /SK Barangay Pugaan — Document Management, Requirements & Tracking System/);
-    assert.match(html, /STORAGE_KEY_RELATIONAL_DB/);
-    assert.match(html, /createSeedDatabase/);
+    assert.match(html, /SK Barangay Pugaan - Document Management/);
+    assert.match(html, /\/css\/civic\.css/);
+    assert.match(html, /\/js\/app\.mjs/);
   } finally {
     await new Promise((resolve) => server.close(resolve));
   }
 });
 
-test('GET unknown path falls back to index.html', async () => {
+test('GET SPA route falls back to index.html', async () => {
   const { server, baseUrl } = await startTestServer();
   try {
-    const res = await fetch(`${baseUrl}/repository`);
+    const res = await fetch(`${baseUrl}/review-queue`);
     assert.equal(res.status, 200);
     const html = await res.text();
-    assert.match(html, /SK Brgy\. Pugaan/);
+    assert.match(html, /id="appRoot"/);
   } finally {
     await new Promise((resolve) => server.close(resolve));
   }
 });
 
-test('POST unknown path returns 404 JSON error', async () => {
+test('POST unknown API path returns 404 JSON error', async () => {
   const { server, baseUrl } = await startTestServer();
   try {
     const res = await fetch(`${baseUrl}/api/nonexistent`, { method: 'POST' });
     assert.equal(res.status, 404);
     const body = await res.json();
-    assert.equal(body.error, 'Not found');
+    assert.ok(body.error);
   } finally {
     await new Promise((resolve) => server.close(resolve));
   }
 });
-

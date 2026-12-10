@@ -3,7 +3,7 @@
   "version": 2,
   "functions": {
     "server.js": {
-      "includeFiles": "public/**"
+      "includeFiles": "{public,lib}/**"
     }
   },
   "rewrites": [

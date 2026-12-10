@@ -2,6 +2,8 @@ import express from 'express';
 import fs from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath, pathToFileURL } from 'node:url';
+import { createApiRouter } from './lib/routes.mjs';
+import { createStore } from './lib/store.mjs';
 
 const __filename = fileURLToPath(import.meta.url);
 const __dirname = path.dirname(__filename);
@@ -11,12 +13,21 @@ const PUBLIC_DIR = fs.existsSync(path.join(process.cwd(), 'public'))
   : path.join(__dirname, 'public');
 const INDEX_HTML = path.join(PUBLIC_DIR, 'index.html');
 
-export function createApp() {
+export function createApp(options = {}) {
   const app = express();
+  const store = options.store || createStore(options);
 
-  app.get('/api/health', (_req, res) => {
-    res.status(200).json({ status: 'ok', service: 'sk-pugaan-dms' });
+  app.set('trust proxy', 1);
+  app.use(express.json({ limit: '2mb' }));
+
+  // Basic security headers suitable for iframe embedding in AI Studio & Vercel
+  app.use((_req, res, next) => {
+    res.setHeader('X-Content-Type-Options', 'nosniff');
+    res.setHeader('Referrer-Policy', 'strict-origin-when-cross-origin');
+    next();
   });
+
+  app.use('/api', createApiRouter(store));
 
   app.use(express.static(PUBLIC_DIR, { index: 'index.html' }));
 
@@ -38,7 +49,7 @@ const isMainModule =
 
 if (process.env.NODE_ENV !== 'production' && !process.env.VERCEL && isMainModule) {
   const PORT = Number(process.env.PORT) || 3000;
-  const HOST = process.env.HOST || '127.0.0.1';
+  const HOST = process.env.HOST || '0.0.0.0';
 
   app.listen(PORT, HOST, () => {
     console.log(`SK Pugaan DMS server running at http://localhost:${PORT}`);
@@ -46,4 +57,3 @@ if (process.env.NODE_ENV !== 'production' && !process.env.VERCEL && isMainModule
 }
 
 export default app;
-
