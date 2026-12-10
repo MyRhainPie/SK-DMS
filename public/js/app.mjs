@@ -128,7 +128,7 @@ async function renderApp() {
   const currentTheme = getTheme();
 
   root.innerHTML = `
-    <div class="min-h-[calc(100vh-3px)] flex bg-[#F6F8FB]">
+    <div class="min-h-[calc(100vh-2px)] flex bg-[#F8FAFC]">
       <!-- Mobile Slide-Over Drawer Backdrop -->
       <div
         id="mobileNavBackdrop"
@@ -212,7 +212,7 @@ async function renderApp() {
       <!-- Main Column (expands smoothly when sidebar collapses) -->
       <div class="flex-1 min-w-0 flex flex-col">
         <!-- Persistent Sticky Top Bar -->
-        <header class="sticky top-[3px] z-20 h-14 bg-white border-b border-slate-200 px-4 sm:px-6 flex items-center justify-between gap-3">
+        <header class="civic-header sticky top-[2px] z-20 h-14 px-4 sm:px-6 flex items-center justify-between gap-3">
           <div class="flex items-center gap-3 min-w-0">
             <button
               type="button"

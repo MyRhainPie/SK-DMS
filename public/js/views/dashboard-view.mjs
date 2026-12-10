@@ -1,9 +1,16 @@
 import { apiFetch, getSession, ROLES } from '../auth-guard.mjs';
-import { escapeHtml, formatDate, icon, statusTagClass } from '../ui-utils.mjs';
+import {
+  escapeHtml,
+  formatDate,
+  icon,
+  renderDashboardSkeleton,
+  renderEmptyState,
+  statusTagClass,
+} from '../ui-utils.mjs';
 
 export async function renderDashboardView(container, { navigate, openInspector, openNewRequestModal, openNewDocModal }) {
   const { user } = getSession();
-  container.innerHTML = `<div class="py-12 text-center text-sm text-slate-500">Loading workspace overview...</div>`;
+  container.innerHTML = renderDashboardSkeleton();
 
   let data;
   try {
@@ -37,34 +44,40 @@ function renderCitizenDashboard(container, data, { navigate, openInspector, open
 
       <!-- 4-KPI Strip -->
       <div class="grid grid-cols-2 lg:grid-cols-4 gap-4">
-        <div class="civic-kpi-card p-4">
+        <div class="civic-kpi-card">
           <p class="text-xs font-medium text-slate-500">My Requests</p>
-          <p class="font-display text-2xl font-bold text-[#0B1F3A] tabular-nums mt-1">${m.total_requests}</p>
+          <p class="font-display text-2xl font-bold text-[#0B1F3A] tabular-nums mt-1.5">${m.total_requests}</p>
         </div>
-        <div class="civic-kpi-card p-4">
+        <div class="civic-kpi-card">
           <p class="text-xs font-medium text-slate-500">Under Review</p>
-          <p class="font-display text-2xl font-bold text-[#16468A] tabular-nums mt-1">${m.under_review}</p>
+          <p class="font-display text-2xl font-bold text-[#16468A] tabular-nums mt-1.5">${m.under_review}</p>
         </div>
-        <div class="civic-kpi-card p-4">
+        <div class="civic-kpi-card">
           <p class="text-xs font-medium text-slate-500">Approved</p>
-          <p class="font-display text-2xl font-bold text-[#065F46] tabular-nums mt-1">${m.approved}</p>
+          <p class="font-display text-2xl font-bold text-[#065F46] tabular-nums mt-1.5">${m.approved}</p>
         </div>
-        <div class="civic-kpi-card p-4">
+        <div class="civic-kpi-card">
           <p class="text-xs font-medium text-slate-500">Public Resolutions</p>
-          <p class="font-display text-2xl font-bold text-[#0B1F3A] tabular-nums mt-1">${m.public_resolutions}</p>
+          <p class="font-display text-2xl font-bold text-[#0B1F3A] tabular-nums mt-1.5">${m.public_resolutions}</p>
         </div>
       </div>
 
       <div class="grid lg:grid-cols-12 gap-6">
         <!-- My Requests -->
         <section class="lg:col-span-7 civic-card civic-callout-gold overflow-hidden">
-          <div class="px-5 py-4 border-b border-slate-200 flex items-center justify-between">
+          <div class="px-6 py-4 border-b border-slate-200 flex items-center justify-between">
             <h3 class="font-display text-base font-bold text-[#0B1F3A]">My Recent Requests</h3>
             <button type="button" data-go="/my-requests" class="text-xs font-semibold text-[#16468A] hover:underline">View all</button>
           </div>
           ${
             data.my_requests.length === 0
-              ? `<div class="p-8 text-center text-sm text-slate-500">No requests submitted yet.</div>`
+              ? renderEmptyState({
+                  iconName: 'inbox',
+                  title: 'No requests submitted yet',
+                  description: 'Submit a youth certificate or educational assistance endorsement to track its progress here.',
+                  actionId: 'dashEmptySubmitBtn',
+                  actionLabel: 'Submit Youth Request',
+                })
               : `
             <div class="divide-y divide-slate-100">
               ${data.my_requests
@@ -111,6 +124,9 @@ function renderCitizenDashboard(container, data, { navigate, openInspector, open
   container.querySelector('#dashSubmitRequestBtn')?.addEventListener('click', () => {
     if (openNewRequestModal) openNewRequestModal();
   });
+  container.querySelector('#dashEmptySubmitBtn')?.addEventListener('click', () => {
+    if (openNewRequestModal) openNewRequestModal();
+  });
   container.querySelectorAll('[data-go]').forEach((el) => {
     el.addEventListener('click', () => navigate(el.getAttribute('data-go')));
   });
@@ -142,27 +158,27 @@ function renderOfficialDashboard(container, data, user, { navigate, openInspecto
 
       <!-- 4-KPI Strip -->
       <div class="grid grid-cols-2 lg:grid-cols-4 gap-4">
-        <div class="civic-kpi-card p-4">
+        <div class="civic-kpi-card">
           <p class="text-xs font-medium text-slate-500">Total Registry Records</p>
-          <p class="font-display text-2xl font-bold text-[#0B1F3A] tabular-nums mt-1">${m.total_documents}</p>
+          <p class="font-display text-2xl font-bold text-[#0B1F3A] tabular-nums mt-1.5">${m.total_documents}</p>
         </div>
-        <div class="civic-kpi-card p-4">
+        <div class="civic-kpi-card">
           <p class="text-xs font-medium text-slate-500">Awaiting Review</p>
-          <p class="font-display text-2xl font-bold text-[#16468A] tabular-nums mt-1">${m.awaiting_review}</p>
+          <p class="font-display text-2xl font-bold text-[#16468A] tabular-nums mt-1.5">${m.awaiting_review}</p>
         </div>
-        <div class="civic-kpi-card p-4">
+        <div class="civic-kpi-card">
           <p class="text-xs font-medium text-slate-500">Returned for Revision</p>
-          <p class="font-display text-2xl font-bold text-[#B47B12] tabular-nums mt-1">${m.needs_revision}</p>
+          <p class="font-display text-2xl font-bold text-[#B47B12] tabular-nums mt-1.5">${m.needs_revision}</p>
         </div>
-        <div class="civic-kpi-card p-4">
+        <div class="civic-kpi-card">
           <p class="text-xs font-medium text-slate-500">${user.role === ROLES.ADMIN ? 'Active Accounts' : 'Approved & Archived'}</p>
-          <p class="font-display text-2xl font-bold text-[#065F46] tabular-nums mt-1">${user.role === ROLES.ADMIN ? m.active_users : m.approved_or_archived}</p>
+          <p class="font-display text-2xl font-bold text-[#065F46] tabular-nums mt-1.5">${user.role === ROLES.ADMIN ? m.active_users : m.approved_or_archived}</p>
         </div>
       </div>
 
       <!-- Priority Action Queue -->
       <section class="civic-card civic-callout-gold overflow-hidden">
-        <div class="px-5 py-4 border-b border-slate-200 flex items-center justify-between gap-4">
+        <div class="px-6 py-4 border-b border-slate-200 flex items-center justify-between gap-4">
           <div>
             <h3 class="font-display text-base font-bold text-[#0B1F3A]">Priority Action Queue</h3>
             <p class="text-xs text-slate-500 mt-0.5">Submissions pending Chairperson decision or preparer revision.</p>
@@ -174,7 +190,11 @@ function renderOfficialDashboard(container, data, user, { navigate, openInspecto
 
         ${
           data.priority_queue.length === 0
-            ? `<div class="p-8 text-center text-sm text-slate-500">All submissions are currently cleared.</div>`
+            ? renderEmptyState({
+                iconName: 'checkSquare',
+                title: 'All submissions cleared',
+                description: 'There are no pending reviews or returned revisions requiring attention right now.',
+              })
             : `
           <div class="overflow-x-auto">
             <table class="civic-table">

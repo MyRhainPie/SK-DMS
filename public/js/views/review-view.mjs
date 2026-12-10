@@ -1,12 +1,20 @@
 import { apiFetch } from '../auth-guard.mjs';
-import { escapeHtml, formatDate, icon, showToast, statusTagClass } from '../ui-utils.mjs';
+import {
+  escapeHtml,
+  formatDate,
+  icon,
+  renderEmptyState,
+  renderTableSkeleton,
+  showToast,
+  statusTagClass,
+} from '../ui-utils.mjs';
 import { openDocumentInspector } from './documents-view.mjs';
 
 export async function renderReviewQueueView(container, { onMutated }) {
   let activeTab = 'Under Review';
   let docs = [];
 
-  container.innerHTML = `<div class="py-12 text-center text-sm text-slate-500">Loading review queue...</div>`;
+  container.innerHTML = renderTableSkeleton(4);
 
   async function loadQueue() {
     const res = await apiFetch('/api/documents?scope=review');
@@ -52,7 +60,11 @@ export async function renderReviewQueueView(container, { onMutated }) {
         <div class="space-y-3">
           ${
             filtered.length === 0
-              ? `<div class="civic-card p-10 text-center text-sm text-slate-500">No items in "${escapeHtml(activeTab)}".</div>`
+              ? `<div class="civic-card">${renderEmptyState({
+                  iconName: 'checkSquare',
+                  title: `No items in "${activeTab}"`,
+                  description: 'Switch status tabs or return to the Document Registry to inspect archived filings.',
+                })}</div>`
               : filtered
                   .map(
                     (doc) => `

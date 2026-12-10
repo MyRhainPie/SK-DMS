@@ -1,99 +1,7 @@
-:root {
-  /* Neutral Civic Surfaces (Light Mode) */
-  --civic-bg: #F6F8FB;
-  --civic-surface: #FFFFFF;
-  --civic-surface-subtle: #F8FAFC;
-  --civic-surface-hover: #F1F5F9;
-  --civic-border: #E2E8F0;
-  --civic-border-strong: #CBD5E1;
-  --civic-ink: #0F172A;
-  --civic-ink-muted: #475569;
-  --civic-ink-subtle: #64748B;
-  --civic-heading: #0B1F3A;
-  --civic-shadow-sm: 0 1px 2px rgba(15, 23, 42, 0.04);
-
-  /* Restrained Philippine Flag Accents (Light Mode — WCAG AA) */
-  --ph-blue: #1D4ED8;
-  --ph-blue-hover: #1E40AF;
-  --ph-blue-soft: #EFF6FF;
-  --ph-blue-border: #BFDBFE;
-  --ph-blue-ink: #1E3A8A;
-
-  --ph-gold: #B47B12;
-  --ph-gold-bar: #D99B16;
-  --ph-gold-soft: #FEF7E6;
-  --ph-gold-border: #FDE68A;
-  --ph-gold-ink: #925E07;
-
-  --ph-crimson: #BE123C;
-  --ph-crimson-hover: #9F1239;
-  --ph-crimson-soft: #FFF1F2;
-  --ph-crimson-border: #FECDD3;
-  --ph-crimson-ink: #9F1239;
-
-  --civic-emerald-soft: #ECFDF5;
-  --civic-emerald-border: #A7F3D0;
-  --civic-emerald-ink: #065F46;
-
-  --civic-ribbon-gradient: linear-gradient(
-    90deg,
-    #1D4ED8 0%,
-    #1D4ED8 46%,
-    #D99B16 46%,
-    #D99B16 54%,
-    #BE123C 54%,
-    #BE123C 100%
-  );
-}
-
-html[data-theme="dark"] {
-  color-scheme: dark;
-  /* Layered Slate / Charcoal Surfaces (Zero pure #000000 black) */
-  --civic-bg: #0F172A;
-  --civic-surface: #1E293B;
-  --civic-surface-subtle: #162032;
-  --civic-surface-hover: #263449;
-  --civic-border: #334155;
-  --civic-border-strong: #475569;
-  --civic-ink: #F1F5F9;
-  --civic-ink-muted: #CBD5E1;
-  --civic-ink-subtle: #94A3B8;
-  --civic-heading: #F8FAFC;
-  --civic-shadow-sm: 0 1px 3px rgba(2, 6, 23, 0.35);
-
-  /* Desaturated & Lightened PH Flag Accents (Dark Mode — WCAG AA, zero harsh glow) */
-  --ph-blue: #3B82F6;
-  --ph-blue-hover: #2563EB;
-  --ph-blue-soft: rgba(59, 130, 246, 0.14);
-  --ph-blue-border: rgba(96, 165, 250, 0.34);
-  --ph-blue-ink: #93C5FD;
-
-  --ph-gold: #E5B95C;
-  --ph-gold-bar: #D4A43C;
-  --ph-gold-soft: rgba(212, 164, 60, 0.14);
-  --ph-gold-border: rgba(229, 185, 92, 0.34);
-  --ph-gold-ink: #F0CA75;
-
-  --ph-crimson: #E11D48;
-  --ph-crimson-hover: #BE123C;
-  --ph-crimson-soft: rgba(244, 63, 94, 0.14);
-  --ph-crimson-border: rgba(251, 113, 133, 0.34);
-  --ph-crimson-ink: #FDA4AF;
-
-  --civic-emerald-soft: rgba(16, 185, 129, 0.14);
-  --civic-emerald-border: rgba(52, 211, 153, 0.32);
-  --civic-emerald-ink: #6EE7B7;
-
-  --civic-ribbon-gradient: linear-gradient(
-    90deg,
-    #3B82F6 0%,
-    #3B82F6 46%,
-    #D4A43C 46%,
-    #D4A43C 54%,
-    #E11D48 54%,
-    #E11D48 100%
-  );
-}
+/* ==========================================================================
+   Component Styles — SK Barangay Pugaan DMS ("Quiet Precision")
+   Consumes centralized variables from /css/tokens.css
+   ========================================================================== */
 
 *,
 *::before,
@@ -105,25 +13,33 @@ html,
 body {
   margin: 0;
   padding: 0;
-  background-color: var(--civic-bg);
-  color: var(--civic-ink);
-  font-family: 'Public Sans', system-ui, -apple-system, BlinkMacSystemFont, sans-serif;
+  background-color: var(--surface-canvas);
+  color: var(--ink-primary);
+  font-family: var(--font-sans);
+  line-height: 1.55;
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
-  transition: background-color 200ms ease, color 200ms ease;
+  transition: background-color var(--transition-base), color var(--transition-base);
 }
 
 h1,
-h2,
+h2 {
+  font-family: var(--font-display);
+  letter-spacing: -0.02em;
+  line-height: 1.22;
+}
+
 h3,
 h4,
 .font-display {
-  font-family: 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif;
-  letter-spacing: -0.01em;
+  font-family: var(--font-display);
+  letter-spacing: -0.008em;
+  word-spacing: 0.03em;
+  line-height: 1.3;
 }
 
 .font-mono-tabular {
-  font-family: 'IBM Plex Mono', ui-monospace, SFMono-Regular, monospace;
+  font-family: var(--font-mono);
   font-variant-numeric: tabular-nums;
 }
 
@@ -131,20 +47,65 @@ h4,
   font-variant-numeric: tabular-nums;
 }
 
-/* Official subtle 3px Philippine Flag top signature hairline */
+/* Official subtle 2px Philippine Flag top signature hairline */
 .civic-ribbon {
-  height: 3px;
+  height: 2px;
   background: var(--civic-ribbon-gradient);
 }
 
 /* Focus visibility (WCAG AA Royal Blue ring) */
 :focus-visible {
-  outline: 2px solid var(--ph-blue);
+  outline: 2px solid var(--accent-blue);
   outline-offset: 2px;
 }
 
 /* ==========================================================================
-   Collapsible Workspace Sidebar (250ms ease-in-out left slide)
+   Skeleton Loaders & Subtle Entrance Keyframes
+   ========================================================================== */
+@keyframes skeletonShimmer {
+  0% {
+    background-position: -200% 0;
+  }
+  100% {
+    background-position: 200% 0;
+  }
+}
+
+.skeleton-block {
+  background: linear-gradient(
+    90deg,
+    var(--skeleton-base) 25%,
+    var(--skeleton-highlight) 50%,
+    var(--skeleton-base) 75%
+  );
+  background-size: 200% 100%;
+  animation: skeletonShimmer 1.45s ease-in-out infinite;
+}
+
+@keyframes modalEnter {
+  from {
+    opacity: 0;
+    transform: translateY(6px) scale(0.99);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+@keyframes drawerEnter {
+  from {
+    opacity: 0.7;
+    transform: translateX(20px);
+  }
+  to {
+    opacity: 1;
+    transform: translateX(0);
+  }
+}
+
+/* ==========================================================================
+   Collapsible Workspace Sidebar (260ms ease-in-out left slide)
    ========================================================================== */
 .workspace-sidebar-shell {
   width: 0;
@@ -153,28 +114,29 @@ h4,
 
 .workspace-sidebar {
   position: fixed;
-  top: 3px;
+  top: 2px;
   left: 0;
   bottom: 0;
   z-index: 40;
   width: 16rem;
-  background-color: var(--civic-surface);
-  border-right: 1px solid var(--civic-border);
+  background-color: var(--surface-card);
+  border-right: 1px solid var(--border-hairline);
   display: flex;
   flex-direction: column;
   transform: translateX(-100%);
-  transition: transform 250ms ease-in-out, background-color 200ms ease, border-color 200ms ease;
+  transition: transform var(--transition-sidebar), background-color var(--transition-base), border-color var(--transition-base);
 }
 
 .workspace-sidebar.is-mobile-open {
   transform: translateX(0);
+  box-shadow: var(--shadow-modal);
 }
 
 @media (min-width: 1024px) {
   .workspace-sidebar-shell {
     width: 16rem;
     overflow: hidden;
-    transition: width 250ms ease-in-out;
+    transition: width var(--transition-sidebar);
   }
 
   .workspace-sidebar-shell.is-collapsed {
@@ -183,11 +145,12 @@ h4,
 
   .workspace-sidebar {
     position: sticky;
-    top: 3px;
-    height: calc(100vh - 3px);
+    top: 2px;
+    height: calc(100vh - 2px);
     transform: translateX(0);
     opacity: 1;
-    transition: transform 250ms ease-in-out, opacity 200ms ease-in-out, background-color 200ms ease, border-color 200ms ease;
+    box-shadow: none;
+    transition: transform var(--transition-sidebar), opacity 180ms ease-out, background-color var(--transition-base), border-color var(--transition-base);
   }
 
   .workspace-sidebar-shell.is-collapsed .workspace-sidebar {
@@ -197,351 +160,407 @@ h4,
   }
 }
 
-/* Navigation links with Royal Blue active indicator & understated Gold hover cue */
+/* Navigation links — quiet precision with surgical Royal Blue active cue */
 .nav-link {
   display: flex;
   align-items: center;
-  gap: 0.75rem;
+  gap: var(--space-3);
   width: 100%;
-  padding: 0.625rem 0.875rem;
-  border-radius: 6px;
+  padding: 9px 12px;
+  border-radius: var(--radius-md);
   font-size: 0.875rem;
   font-weight: 500;
-  color: var(--civic-ink-muted);
+  color: var(--ink-muted);
   text-decoration: none;
   background: transparent;
   border: 1px solid transparent;
   cursor: pointer;
-  transition: background-color 160ms ease, color 160ms ease, border-color 160ms ease;
+  transition: background-color var(--transition-fast), color var(--transition-fast), border-color var(--transition-fast);
   text-align: left;
   white-space: nowrap;
   position: relative;
 }
 
 .nav-link:hover {
-  background-color: var(--civic-surface-hover);
-  color: var(--civic-ink);
+  background-color: var(--surface-hover);
+  color: var(--ink-primary);
 }
 
 .nav-link.is-active {
-  background-color: var(--ph-blue-soft);
-  color: var(--ph-blue-ink);
+  background-color: var(--accent-blue-soft);
+  color: var(--accent-blue-ink);
   font-weight: 600;
-  border-color: var(--ph-blue-border);
+  border-color: var(--accent-blue-border);
 }
 
 .nav-link.is-active::before {
   content: '';
   position: absolute;
   left: -1px;
-  top: 6px;
-  bottom: 6px;
-  width: 3px;
+  top: 7px;
+  bottom: 7px;
+  width: 2.5px;
   border-radius: 2px;
-  background-color: var(--ph-blue);
+  background-color: var(--accent-blue);
 }
 
 .nav-link.is-active svg {
-  color: var(--ph-blue);
+  color: var(--accent-blue);
 }
 
-/* Flat single-elevation cards with subtle 1px border & gold hover polish */
+/* ==========================================================================
+   Elevated Surfaces, Cards, Modals & Drawers
+   ========================================================================== */
 .civic-card {
-  background-color: var(--civic-surface);
-  border: 1px solid var(--civic-border);
-  border-radius: 8px;
-  box-shadow: var(--civic-shadow-sm);
-  transition: background-color 200ms ease, border-color 180ms ease;
+  background-color: var(--surface-card);
+  border: 1px solid var(--border-hairline);
+  border-radius: var(--radius-lg);
+  box-shadow: var(--shadow-card);
+  transition: background-color var(--transition-base), border-color var(--transition-fast), box-shadow var(--transition-fast);
 }
 
 .civic-callout-gold {
-  border-left: 3px solid var(--ph-gold-bar);
+  border-left: 2.5px solid var(--accent-gold-bar);
 }
 
 .civic-kpi-card {
-  background-color: var(--civic-surface);
-  border: 1px solid var(--civic-border);
-  border-radius: 8px;
-  box-shadow: var(--civic-shadow-sm);
-  transition: border-color 180ms ease, background-color 200ms ease;
+  background-color: var(--surface-card);
+  border: 1px solid var(--border-hairline);
+  border-radius: var(--radius-lg);
+  padding: var(--space-5);
+  box-shadow: var(--shadow-card);
+  transition: border-color var(--transition-fast), box-shadow var(--transition-fast), background-color var(--transition-base);
 }
 
 .civic-kpi-card:hover {
-  border-color: var(--ph-gold-border);
+  border-color: var(--border-strong);
+  box-shadow: var(--shadow-elevated);
 }
 
-/* Buttons — Semantic PH Flag Mapping */
-/* Royal Blue: Primary actions */
+.civic-modal {
+  background-color: var(--surface-raised);
+  border: 1px solid var(--border-hairline);
+  border-radius: var(--radius-lg);
+  box-shadow: var(--shadow-modal);
+  animation: modalEnter 180ms cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.civic-drawer {
+  background-color: var(--surface-raised);
+  border-left: 1px solid var(--border-hairline);
+  box-shadow: var(--shadow-modal);
+  animation: drawerEnter 200ms cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.civic-header {
+  background-color: var(--surface-card);
+  border-bottom: 1px solid var(--border-hairline);
+  transition: background-color var(--transition-base), border-color var(--transition-base);
+}
+
+/* ==========================================================================
+   Buttons — Executive Restraint & Surgical PH Semantic Accents
+   ========================================================================== */
 .btn-primary {
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  gap: 0.5rem;
-  padding: 0.5625rem 1rem;
-  border-radius: 6px;
-  background-color: var(--ph-blue);
+  gap: var(--space-2);
+  padding: 9px 16px;
+  border-radius: var(--radius-md);
+  background-color: var(--accent-blue);
   color: #FFFFFF;
   font-size: 0.875rem;
   font-weight: 600;
-  border: 1px solid var(--ph-blue);
+  line-height: 1.25;
+  border: 1px solid var(--accent-blue);
+  box-shadow: 0 1px 2px rgba(29, 78, 216, 0.16);
   cursor: pointer;
-  transition: background-color 160ms ease, border-color 160ms ease, opacity 140ms ease;
+  transition: background-color var(--transition-fast), border-color var(--transition-fast), transform var(--transition-fast), opacity var(--transition-fast);
   white-space: nowrap;
 }
 
 .btn-primary:hover:not(:disabled) {
-  background-color: var(--ph-blue-hover);
-  border-color: var(--ph-blue-hover);
+  background-color: var(--accent-blue-hover);
+  border-color: var(--accent-blue-hover);
+}
+
+.btn-primary:active:not(:disabled) {
+  transform: scale(0.985);
 }
 
 .btn-primary:disabled {
   opacity: 0.45;
   cursor: not-allowed;
+  box-shadow: none;
 }
 
-/* Neutral Secondary buttons */
 .btn-secondary {
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  gap: 0.5rem;
-  padding: 0.5625rem 1rem;
-  border-radius: 6px;
-  background-color: var(--civic-surface);
-  color: var(--civic-ink);
+  gap: var(--space-2);
+  padding: 8px 14px;
+  border-radius: var(--radius-md);
+  background-color: var(--surface-card);
+  color: var(--ink-primary);
   font-size: 0.875rem;
   font-weight: 500;
-  border: 1px solid var(--civic-border-strong);
+  line-height: 1.25;
+  border: 1px solid var(--border-control);
+  box-shadow: var(--shadow-card);
   cursor: pointer;
-  transition: background-color 160ms ease, border-color 160ms ease, color 160ms ease;
+  transition: background-color var(--transition-fast), border-color var(--transition-fast), transform var(--transition-fast);
   white-space: nowrap;
 }
 
 .btn-secondary:hover:not(:disabled) {
-  background-color: var(--civic-surface-hover);
-  border-color: var(--ph-gold-border);
+  background-color: var(--surface-hover);
+  border-color: var(--border-strong);
 }
 
-/* Crimson: Destructive actions (Delete, Critical) */
+.btn-secondary:active:not(:disabled) {
+  transform: scale(0.985);
+}
+
 .btn-danger {
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  gap: 0.5rem;
-  padding: 0.5625rem 1rem;
-  border-radius: 6px;
-  background-color: var(--ph-crimson);
+  gap: var(--space-2);
+  padding: 9px 16px;
+  border-radius: var(--radius-md);
+  background-color: var(--accent-crimson);
   color: #FFFFFF;
   font-size: 0.875rem;
   font-weight: 600;
-  border: 1px solid var(--ph-crimson);
+  line-height: 1.25;
+  border: 1px solid var(--accent-crimson);
   cursor: pointer;
-  transition: background-color 160ms ease;
+  transition: background-color var(--transition-fast), transform var(--transition-fast);
   white-space: nowrap;
 }
 
 .btn-danger:hover:not(:disabled) {
-  background-color: var(--ph-crimson-hover);
+  background-color: var(--accent-crimson-hover);
 }
 
-/* Restrained Crimson Logout action */
+.btn-danger:active:not(:disabled) {
+  transform: scale(0.985);
+}
+
 .btn-logout {
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  gap: 0.45rem;
-  padding: 0.4375rem 0.75rem;
-  border-radius: 6px;
-  background-color: var(--civic-surface);
-  color: var(--ph-crimson-ink);
+  gap: 6px;
+  padding: 7px 12px;
+  border-radius: var(--radius-md);
+  background-color: transparent;
+  color: var(--accent-crimson-ink);
   font-size: 0.8125rem;
-  font-weight: 600;
-  border: 1px solid var(--ph-crimson-border);
+  font-weight: 550;
+  line-height: 1.25;
+  border: 1px solid var(--accent-crimson-border);
   cursor: pointer;
-  transition: background-color 160ms ease, border-color 160ms ease, color 160ms ease;
+  transition: background-color var(--transition-fast), border-color var(--transition-fast), color var(--transition-fast);
   white-space: nowrap;
 }
 
 .btn-logout:hover:not(:disabled) {
-  background-color: var(--ph-crimson-soft);
-  border-color: var(--ph-crimson);
+  background-color: var(--accent-crimson-soft);
+  border-color: var(--accent-crimson);
 }
 
 .btn-ghost {
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  gap: 0.375rem;
-  padding: 0.4375rem 0.625rem;
-  border-radius: 6px;
+  gap: 6px;
+  padding: 7px 10px;
+  border-radius: var(--radius-sm);
   background: transparent;
-  color: var(--civic-ink-muted);
+  color: var(--ink-muted);
   font-size: 0.8125rem;
   font-weight: 500;
   border: 1px solid transparent;
   cursor: pointer;
-  transition: background-color 160ms ease, color 160ms ease, border-color 160ms ease;
+  transition: background-color var(--transition-fast), color var(--transition-fast);
   white-space: nowrap;
 }
 
 .btn-ghost:hover:not(:disabled) {
-  background-color: var(--civic-surface-hover);
-  color: var(--civic-ink);
+  background-color: var(--surface-hover);
+  color: var(--ink-primary);
 }
 
 .icon-btn {
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  width: 2.125rem;
-  height: 2.125rem;
-  border-radius: 6px;
-  background-color: var(--civic-surface);
-  color: var(--civic-ink-muted);
-  border: 1px solid var(--civic-border);
+  width: 34px;
+  height: 34px;
+  border-radius: var(--radius-md);
+  background-color: transparent;
+  color: var(--ink-muted);
+  border: 1px solid var(--border-hairline);
   cursor: pointer;
-  transition: background-color 160ms ease, color 160ms ease, border-color 160ms ease;
+  transition: background-color var(--transition-fast), color var(--transition-fast), border-color var(--transition-fast);
 }
 
 .icon-btn:hover {
-  background-color: var(--civic-surface-hover);
-  color: var(--civic-ink);
-  border-color: var(--ph-gold-border);
+  background-color: var(--surface-hover);
+  color: var(--ink-primary);
+  border-color: var(--border-control);
 }
 
-/* Form inputs */
+/* ==========================================================================
+   Form Controls
+   ========================================================================== */
 .civic-input,
 .civic-select,
 .civic-textarea {
   width: 100%;
-  padding: 0.5625rem 0.75rem;
-  border-radius: 6px;
-  border: 1px solid var(--civic-border-strong);
-  background-color: var(--civic-surface);
-  color: var(--civic-ink);
+  padding: 9px 12px;
+  border-radius: var(--radius-md);
+  border: 1px solid var(--border-control);
+  background-color: var(--surface-card);
+  color: var(--ink-primary);
   font-size: 0.875rem;
+  line-height: 1.45;
   font-family: inherit;
-  transition: border-color 160ms ease, box-shadow 160ms ease, background-color 200ms ease;
+  transition: border-color var(--transition-fast), box-shadow var(--transition-fast), background-color var(--transition-base);
 }
 
 html[data-theme="dark"] .civic-input,
 html[data-theme="dark"] .civic-select,
 html[data-theme="dark"] .civic-textarea {
-  background-color: var(--civic-surface-subtle);
+  background-color: var(--surface-subtle);
 }
 
 .civic-input::placeholder,
 .civic-textarea::placeholder {
-  color: var(--civic-ink-subtle);
+  color: var(--ink-subtle);
+}
+
+.civic-input:hover:not(:focus),
+.civic-select:hover:not(:focus),
+.civic-textarea:hover:not(:focus) {
+  border-color: var(--border-strong);
 }
 
 .civic-input:focus,
 .civic-select:focus,
 .civic-textarea:focus {
   outline: none;
-  border-color: var(--ph-blue);
-  box-shadow: 0 0 0 3px var(--ph-blue-soft);
+  border-color: var(--accent-blue);
+  box-shadow: 0 0 0 3px var(--accent-blue-soft);
 }
 
-/* Status micro-tags (restrained rectangular badges) */
+/* ==========================================================================
+   Soft Tinted Status Pills (Muted Tint + Darker Matching Ink)
+   ========================================================================== */
 .status-tag {
   display: inline-flex;
   align-items: center;
-  gap: 0.35rem;
-  padding: 0.1875rem 0.5rem;
-  border-radius: 4px;
+  gap: 6px;
+  padding: 3px 10px;
+  border-radius: var(--radius-pill);
   font-size: 0.75rem;
   font-weight: 600;
-  line-height: 1.25;
+  line-height: 1.3;
+  letter-spacing: -0.005em;
+  font-variant-numeric: tabular-nums;
   white-space: nowrap;
   border: 1px solid transparent;
 }
 
 .status-draft {
-  background-color: var(--civic-surface-hover);
-  color: var(--civic-ink-muted);
-  border-color: var(--civic-border-strong);
+  background-color: var(--surface-hover);
+  color: var(--ink-muted);
+  border-color: var(--border-hairline);
 }
 
 .status-review {
-  background-color: var(--ph-blue-soft);
-  color: var(--ph-blue-ink);
-  border-color: var(--ph-blue-border);
+  background-color: var(--accent-blue-soft);
+  color: var(--accent-blue-ink);
+  border-color: var(--accent-blue-border);
 }
 
 .status-revision {
-  background-color: var(--ph-gold-soft);
-  color: var(--ph-gold-ink);
-  border-color: var(--ph-gold-border);
+  background-color: var(--accent-gold-soft);
+  color: var(--accent-gold-ink);
+  border-color: var(--accent-gold-border);
 }
 
 .status-approved {
-  background-color: var(--civic-emerald-soft);
-  color: var(--civic-emerald-ink);
-  border-color: var(--civic-emerald-border);
+  background-color: var(--accent-emerald-soft);
+  color: var(--accent-emerald-ink);
+  border-color: var(--accent-emerald-border);
 }
 
 .status-archived {
-  background-color: var(--ph-blue-soft);
-  color: var(--ph-blue-ink);
-  border-color: var(--ph-blue-border);
+  background-color: var(--accent-blue-soft);
+  color: var(--accent-blue-ink);
+  border-color: var(--accent-blue-border);
 }
 
 .status-suspended {
-  background-color: var(--ph-crimson-soft);
-  color: var(--ph-crimson-ink);
-  border-color: var(--ph-crimson-border);
+  background-color: var(--accent-crimson-soft);
+  color: var(--accent-crimson-ink);
+  border-color: var(--accent-crimson-border);
 }
 
-/* Role badges with subtle PH Gold highlight for Admin */
+/* Role badges */
 .role-tag-admin {
-  background-color: #0B1F3A;
-  color: #FDE68A;
-  border-color: #B47B12;
-}
-
-html[data-theme="dark"] .role-tag-admin {
-  background-color: var(--ph-gold-soft);
-  color: var(--ph-gold-ink);
-  border-color: var(--ph-gold-border);
+  background-color: var(--accent-gold-soft);
+  color: var(--accent-gold-ink);
+  border-color: var(--accent-gold-border);
 }
 
 .role-tag-officer {
-  background-color: var(--ph-blue-soft);
-  color: var(--ph-blue-ink);
-  border-color: var(--ph-blue-border);
+  background-color: var(--accent-blue-soft);
+  color: var(--accent-blue-ink);
+  border-color: var(--accent-blue-border);
 }
 
 .role-tag-citizen {
-  background-color: var(--civic-surface-hover);
-  color: var(--civic-ink-muted);
-  border-color: var(--civic-border-strong);
+  background-color: var(--surface-hover);
+  color: var(--ink-muted);
+  border-color: var(--border-control);
 }
 
-/* Clean data tables */
+/* ==========================================================================
+   Executive Data Tables (Generous Breathing Room + Tabular Alignment)
+   ========================================================================== */
 .civic-table {
   width: 100%;
   border-collapse: collapse;
   text-align: left;
   font-size: 0.875rem;
+  font-variant-numeric: tabular-nums;
 }
 
 .civic-table thead th {
-  padding: 0.75rem 1rem;
-  font-size: 0.75rem;
+  padding: 12px 20px;
+  font-size: 0.725rem;
   font-weight: 600;
   text-transform: uppercase;
-  letter-spacing: 0.04em;
-  color: var(--civic-ink-muted);
-  background-color: var(--civic-surface-subtle);
-  border-bottom: 1px solid var(--civic-border);
+  letter-spacing: 0.05em;
+  color: var(--ink-subtle);
+  background-color: var(--surface-subtle);
+  border-bottom: 1px solid var(--border-hairline);
   white-space: nowrap;
 }
 
 .civic-table tbody td {
-  padding: 0.875rem 1rem;
-  border-bottom: 1px solid var(--civic-border);
+  padding: 16px 20px;
+  border-bottom: 1px solid var(--border-hairline);
   vertical-align: middle;
+}
+
+.civic-table tbody tr {
+  transition: background-color var(--transition-fast);
 }
 
 .civic-table tbody tr:last-child td {
@@ -549,110 +568,148 @@ html[data-theme="dark"] .role-tag-admin {
 }
 
 .civic-table tbody tr:hover {
-  background-color: var(--civic-surface-hover);
+  background-color: var(--surface-hover);
+}
+
+/* ==========================================================================
+   Understated Empty State Container
+   ========================================================================== */
+.civic-empty-state {
+  padding: 48px 24px;
+  text-align: center;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+}
+
+.civic-empty-icon {
+  width: 44px;
+  height: 44px;
+  border-radius: var(--radius-lg);
+  background-color: var(--surface-subtle);
+  border: 1px solid var(--border-hairline);
+  color: var(--ink-subtle);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
 }
 
 /* ==========================================================================
    Cohesive Dark Mode Semantic Overrides for Utility Classes in Views
    ========================================================================== */
 html[data-theme="dark"] body,
-html[data-theme="dark"] .bg-\[\#F6F8FB\] {
-  background-color: var(--civic-bg) !important;
-  color: var(--civic-ink) !important;
+html[data-theme="dark"] .bg-\[\#F6F8FB\],
+html[data-theme="dark"] .bg-\[\#F8FAFC\] {
+  background-color: var(--surface-canvas) !important;
+  color: var(--ink-primary) !important;
 }
 
 html[data-theme="dark"] .bg-white {
-  background-color: var(--civic-surface) !important;
+  background-color: var(--surface-card) !important;
 }
 
-html[data-theme="dark"] .bg-\[\#F8FAFC\],
 html[data-theme="dark"] .bg-slate-50 {
-  background-color: var(--civic-surface-subtle) !important;
+  background-color: var(--surface-subtle) !important;
 }
 
 html[data-theme="dark"] .bg-slate-100 {
-  background-color: #0B1220 !important;
+  background-color: #080D18 !important;
 }
 
 html[data-theme="dark"] .border-slate-200,
 html[data-theme="dark"] .border-slate-100 {
-  border-color: var(--civic-border) !important;
+  border-color: var(--border-hairline) !important;
 }
 
 html[data-theme="dark"] .border-slate-300 {
-  border-color: var(--civic-border-strong) !important;
+  border-color: var(--border-control) !important;
 }
 
 html[data-theme="dark"] .divide-slate-100 > :not([hidden]) ~ :not([hidden]),
 html[data-theme="dark"] .divide-slate-200 > :not([hidden]) ~ :not([hidden]) {
-  border-color: var(--civic-border) !important;
+  border-color: var(--border-hairline) !important;
 }
 
 html[data-theme="dark"] .text-\[\#0B1F3A\],
 html[data-theme="dark"] .text-slate-900,
 html[data-theme="dark"] .text-slate-800 {
-  color: var(--civic-heading) !important;
+  color: var(--ink-heading) !important;
 }
 
 html[data-theme="dark"] .text-slate-700 {
-  color: var(--civic-ink-muted) !important;
+  color: var(--ink-secondary) !important;
 }
 
 html[data-theme="dark"] .text-slate-600,
 html[data-theme="dark"] .text-slate-500 {
-  color: var(--civic-ink-subtle) !important;
+  color: var(--ink-muted) !important;
+}
+
+html[data-theme="dark"] .text-slate-400 {
+  color: var(--ink-subtle) !important;
 }
 
 html[data-theme="dark"] .text-\[\#16468A\] {
-  color: var(--ph-blue-ink) !important;
+  color: var(--accent-blue-ink) !important;
 }
 
 html[data-theme="dark"] .text-\[\#B47B12\] {
-  color: var(--ph-gold-ink) !important;
+  color: var(--accent-gold-ink) !important;
 }
 
 html[data-theme="dark"] .text-\[\#065F46\] {
-  color: var(--civic-emerald-ink) !important;
+  color: var(--accent-emerald-ink) !important;
 }
 
 html[data-theme="dark"] .text-\[\#BE123C\],
 html[data-theme="dark"] .text-\[\#9F1239\] {
-  color: var(--ph-crimson-ink) !important;
+  color: var(--accent-crimson-ink) !important;
 }
 
 html[data-theme="dark"] .bg-\[\#FFF1F2\] {
-  background-color: var(--ph-crimson-soft) !important;
+  background-color: var(--accent-crimson-soft) !important;
 }
 
 html[data-theme="dark"] .border-\[\#FECDD3\] {
-  border-color: var(--ph-crimson-border) !important;
+  border-color: var(--accent-crimson-border) !important;
 }
 
 html[data-theme="dark"] .bg-emerald-50\/40 {
-  background-color: var(--civic-emerald-soft) !important;
+  background-color: var(--accent-emerald-soft) !important;
 }
 
 html[data-theme="dark"] .border-emerald-200,
 html[data-theme="dark"] .border-emerald-300 {
-  border-color: var(--civic-emerald-border) !important;
+  border-color: var(--accent-emerald-border) !important;
 }
 
 html[data-theme="dark"] .border-\[\#0B1F3A\] {
-  border-color: var(--ph-blue) !important;
+  border-color: var(--accent-blue) !important;
 }
 
 html[data-theme="dark"] .hover\:bg-slate-50:hover {
-  background-color: var(--civic-surface-hover) !important;
+  background-color: var(--surface-hover) !important;
 }
 
-/* Document Studio A4 Canvas (authentic crisp print paper on dark or light desk) */
+/* Light-mode hairline unification for utility border classes */
+html:not([data-theme="dark"]) .border-slate-200 {
+  border-color: var(--border-hairline) !important;
+}
+
+/* ==========================================================================
+   Document Studio A4 Canvas (crisp official print paper)
+   ========================================================================== */
 .studio-paper {
   width: 100%;
   max-width: 794px;
   min-height: 920px;
   margin: 0 auto;
   background: #FFFFFF !important;
-  border: 1px solid var(--civic-border-strong);
+  border: 1px solid var(--border-control);
+  border-radius: 4px;
+  box-shadow: var(--shadow-elevated);
   padding: 56px 64px;
   color: #0F172A !important;
   font-family: Georgia, 'Times New Roman', serif;
@@ -662,7 +719,7 @@ html[data-theme="dark"] .hover\:bg-slate-50:hover {
 
 .studio-paper:focus {
   outline: none;
-  border-color: var(--ph-blue);
+  border-color: var(--accent-blue);
 }
 
 .studio-paper h1,
@@ -728,6 +785,7 @@ details.civic-accordion > summary::-webkit-details-marker {
 
   #activePrintSurface .studio-paper {
     border: none !important;
+    box-shadow: none !important;
     padding: 12mm 16mm !important;
     max-width: none !important;
     min-height: auto !important;

@@ -7,13 +7,15 @@ import {
   icon,
   openModal,
   printHtmlSurface,
+  renderEmptyState,
+  renderTableSkeleton,
   showToast,
   statusTagClass,
 } from '../ui-utils.mjs';
 
 export async function renderUsersView(container) {
   const { user: currentUser } = getSession();
-  container.innerHTML = `<div class="py-12 text-center text-sm text-slate-500">Loading user directory...</div>`;
+  container.innerHTML = renderTableSkeleton(5);
 
   let users = [];
   async function loadUsers() {
@@ -295,7 +297,7 @@ export async function renderChecklistsView(container) {
   const { user } = getSession();
   const isAdmin = user.role === ROLES.ADMIN;
 
-  container.innerHTML = `<div class="py-12 text-center text-sm text-slate-500">Loading compliance checklists...</div>`;
+  container.innerHTML = renderTableSkeleton(4);
 
   let types = [];
   let requirements = [];
@@ -450,7 +452,7 @@ export async function renderChecklistsView(container) {
 }
 
 export async function renderAuditLogsView(container) {
-  container.innerHTML = `<div class="py-12 text-center text-sm text-slate-500">Loading system audit trail...</div>`;
+  container.innerHTML = renderTableSkeleton(6);
 
   try {
     const res = await apiFetch('/api/audit-logs?limit=150');
@@ -504,7 +506,7 @@ export async function renderAuditLogsView(container) {
 }
 
 export async function renderTransmittalView(container) {
-  container.innerHTML = `<div class="py-12 text-center text-sm text-slate-500">Loading official transmittal log...</div>`;
+  container.innerHTML = renderTableSkeleton(5);
 
   try {
     const res = await apiFetch('/api/transmittal');
@@ -532,7 +534,11 @@ export async function renderTransmittalView(container) {
         <div class="civic-card overflow-hidden">
           ${
             records.length === 0
-              ? `<div class="p-10 text-center text-sm text-slate-500">No approved or archived records available yet.</div>`
+              ? renderEmptyState({
+                  iconName: 'send',
+                  title: 'No cleared records ready for transmittal',
+                  description: 'Approved and archived SK documents will appear here automatically for DILG/LYDO transmittal.',
+                })
               : `
             <div class="overflow-x-auto">
               <table class="civic-table">

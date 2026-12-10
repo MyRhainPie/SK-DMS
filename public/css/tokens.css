@@ -1,0 +1,163 @@
+/* ==========================================================================
+   Centralized Design Tokens — SK Barangay Pugaan DMS ("Quiet Precision")
+   Layered Neutral Surfaces · Strict 4px/8px Scale · Surgical PH Civic Accents
+   ========================================================================== */
+
+:root {
+  /* Typography */
+  --font-display: 'Plus Jakarta Sans', system-ui, -apple-system, BlinkMacSystemFont, sans-serif;
+  --font-sans: 'Public Sans', system-ui, -apple-system, BlinkMacSystemFont, sans-serif;
+  --font-mono: 'IBM Plex Mono', ui-monospace, SFMono-Regular, monospace;
+
+  /* 4px / 8px Spacing Scale */
+  --space-1: 4px;
+  --space-2: 8px;
+  --space-3: 12px;
+  --space-4: 16px;
+  --space-5: 20px;
+  --space-6: 24px;
+  --space-8: 32px;
+  --space-10: 40px;
+
+  /* Radii */
+  --radius-sm: 6px;
+  --radius-md: 8px;
+  --radius-lg: 10px;
+  --radius-pill: 9999px;
+
+  /* Motion */
+  --transition-fast: 160ms cubic-bezier(0.16, 1, 0.3, 1);
+  --transition-base: 220ms cubic-bezier(0.16, 1, 0.3, 1);
+  --transition-sidebar: 260ms cubic-bezier(0.4, 0, 0.2, 1);
+
+  /* Light Mode Layered Neutral Surfaces (90%+ of viewport) */
+  --surface-canvas: #F8FAFC;
+  --surface-card: #FFFFFF;
+  --surface-raised: #FFFFFF;
+  --surface-subtle: #F8FAFC;
+  --surface-hover: #F1F5F9;
+  --surface-active: #E2E8F0;
+
+  /* Light Mode Hairline Borders */
+  --border-hairline: rgba(15, 23, 42, 0.08);
+  --border-control: rgba(15, 23, 42, 0.14);
+  --border-strong: rgba(15, 23, 42, 0.22);
+  --border-top-highlight: transparent;
+
+  /* Light Mode Multi-Layered Soft Ambient Shadows */
+  --shadow-card: 0 1px 2px rgba(15, 23, 42, 0.035), 0 1px 1px rgba(15, 23, 42, 0.02);
+  --shadow-elevated: 0 6px 16px rgba(15, 23, 42, 0.06), 0 1px 3px rgba(15, 23, 42, 0.04);
+  --shadow-modal: 0 24px 48px rgba(15, 23, 42, 0.14), 0 6px 16px rgba(15, 23, 42, 0.06);
+
+  /* Light Mode Ink Hierarchy */
+  --ink-primary: #0F172A;
+  --ink-heading: #0B1F3A;
+  --ink-secondary: #334155;
+  --ink-muted: #475569;
+  --ink-subtle: #64748B;
+
+  /* Surgical Philippine Civic Accents — Light Mode (WCAG AA) */
+  --accent-blue: #1D4ED8;
+  --accent-blue-hover: #1E40AF;
+  --accent-blue-soft: rgba(29, 78, 216, 0.08);
+  --accent-blue-border: rgba(29, 78, 216, 0.22);
+  --accent-blue-ink: #1E40AF;
+
+  --accent-gold: #B47B12;
+  --accent-gold-bar: #CA8A04;
+  --accent-gold-soft: rgba(202, 138, 4, 0.10);
+  --accent-gold-border: rgba(202, 138, 4, 0.26);
+  --accent-gold-ink: #854D0E;
+
+  --accent-crimson: #BE123C;
+  --accent-crimson-hover: #9F1239;
+  --accent-crimson-soft: rgba(190, 18, 60, 0.08);
+  --accent-crimson-border: rgba(190, 18, 60, 0.22);
+  --accent-crimson-ink: #9F1239;
+
+  --accent-emerald-soft: rgba(5, 150, 105, 0.09);
+  --accent-emerald-border: rgba(5, 150, 105, 0.24);
+  --accent-emerald-ink: #065F46;
+
+  /* Skeleton Shimmer (Light) */
+  --skeleton-base: #E2E8F0;
+  --skeleton-highlight: #F1F5F9;
+
+  /* 2px Top Brand Signature */
+  --civic-ribbon-gradient: linear-gradient(
+    90deg,
+    #1D4ED8 0%,
+    #1D4ED8 47%,
+    #CA8A04 47%,
+    #CA8A04 53%,
+    #BE123C 53%,
+    #BE123C 100%
+  );
+}
+
+html[data-theme="dark"] {
+  color-scheme: dark;
+
+  /* Dark Mode Rich Deep Slate Surfaces (zero pure #000000 black) */
+  --surface-canvas: #0B1120;
+  --surface-card: #111827;
+  --surface-raised: #161F30;
+  --surface-subtle: #0F172A;
+  --surface-hover: rgba(255, 255, 255, 0.045);
+  --surface-active: rgba(255, 255, 255, 0.08);
+
+  /* Dark Mode Top-Lit / Translucent Hairline Borders */
+  --border-hairline: rgba(255, 255, 255, 0.08);
+  --border-control: rgba(255, 255, 255, 0.13);
+  --border-strong: rgba(255, 255, 255, 0.22);
+  --border-top-highlight: rgba(255, 255, 255, 0.06);
+
+  /* Crisp Hairline Elevation instead of muddy drop shadows */
+  --shadow-card: inset 0 1px 0 var(--border-top-highlight);
+  --shadow-elevated: inset 0 1px 0 rgba(255, 255, 255, 0.07), 0 8px 24px rgba(2, 6, 23, 0.36);
+  --shadow-modal: inset 0 1px 0 rgba(255, 255, 255, 0.08), 0 24px 56px rgba(2, 6, 23, 0.58);
+
+  /* Dark Mode Soft Off-White Ink Hierarchy */
+  --ink-primary: #F1F5F9;
+  --ink-heading: #F8FAFC;
+  --ink-secondary: #CBD5E1;
+  --ink-muted: #94A3B8;
+  --ink-subtle: #64748B;
+
+  /* Desaturated WCAG AA PH Civic Accents — Dark Mode */
+  --accent-blue: #3B82F6;
+  --accent-blue-hover: #2563EB;
+  --accent-blue-soft: rgba(59, 130, 246, 0.14);
+  --accent-blue-border: rgba(96, 165, 250, 0.30);
+  --accent-blue-ink: #93C5FD;
+
+  --accent-gold: #E5B95C;
+  --accent-gold-bar: #D4A43C;
+  --accent-gold-soft: rgba(212, 164, 60, 0.13);
+  --accent-gold-border: rgba(229, 185, 92, 0.28);
+  --accent-gold-ink: #F3D185;
+
+  --accent-crimson: #E11D48;
+  --accent-crimson-hover: #BE123C;
+  --accent-crimson-soft: rgba(244, 63, 94, 0.13);
+  --accent-crimson-border: rgba(251, 113, 133, 0.30);
+  --accent-crimson-ink: #FDA4AF;
+
+  --accent-emerald-soft: rgba(16, 185, 129, 0.13);
+  --accent-emerald-border: rgba(52, 211, 153, 0.28);
+  --accent-emerald-ink: #6EE7B7;
+
+  /* Skeleton Shimmer (Dark) */
+  --skeleton-base: #1E293B;
+  --skeleton-highlight: #273449;
+
+  --civic-ribbon-gradient: linear-gradient(
+    90deg,
+    #3B82F6 0%,
+    #3B82F6 47%,
+    #D4A43C 47%,
+    #D4A43C 53%,
+    #E11D48 53%,
+    #E11D48 100%
+  );
+}

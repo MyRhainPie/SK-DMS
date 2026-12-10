@@ -9,6 +9,8 @@ import {
   openDrawer,
   openModal,
   printHtmlSurface,
+  renderEmptyState,
+  renderTableSkeleton,
   sanitizeHtmlClient,
   showToast,
   statusTagClass,
@@ -24,7 +26,7 @@ export async function renderDocumentsView(container, { onMutated }) {
     typeId: 'ALL',
   };
 
-  container.innerHTML = `<div class="py-12 text-center text-sm text-slate-500">Loading document registry...</div>`;
+  container.innerHTML = renderTableSkeleton(5);
 
   async function loadData() {
     const [docsRes, checkRes] = await Promise.all([
@@ -100,7 +102,11 @@ export async function renderDocumentsView(container, { onMutated }) {
         <div class="civic-card overflow-hidden">
           ${
             rows.length === 0
-              ? `<div class="p-10 text-center text-sm text-slate-500">No matching documents found.</div>`
+              ? renderEmptyState({
+                  iconName: 'folder',
+                  title: 'No matching documents found',
+                  description: 'Adjust your search or category filters, or log a new official SK Barangay Pugaan document.',
+                })
               : `
             <div class="overflow-x-auto">
               <table class="civic-table">

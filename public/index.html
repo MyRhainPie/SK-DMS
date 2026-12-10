@@ -20,6 +20,7 @@
     rel="stylesheet"
   />
   <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="stylesheet" href="/css/tokens.css" />
   <link rel="stylesheet" href="/css/civic.css" />
   <script>
     (function () {
@@ -33,26 +34,33 @@
     })();
   </script>
 </head>
-<body class="min-h-screen bg-[#F6F8FB] text-[#0F172A]">
+<body class="min-h-screen bg-[#F8FAFC] text-[#0F172A]">
   <!-- Top Philippine civic hairline bar -->
   <div class="civic-ribbon fixed top-0 left-0 right-0 z-50" aria-hidden="true"></div>
 
   <!-- Primary Application Root -->
-  <div id="appRoot" class="min-h-screen pt-[3px]">
-    <div class="flex min-h-screen items-center justify-center p-6">
-      <p class="text-sm text-slate-600">Loading SK Barangay Pugaan Digital Registry...</p>
+  <div id="appRoot" class="min-h-screen pt-[2px]">
+    <div class="max-w-5xl mx-auto px-6 py-16 space-y-6">
+      <div class="skeleton-block h-7 w-64 rounded-md"></div>
+      <div class="grid grid-cols-2 lg:grid-cols-4 gap-4">
+        <div class="skeleton-block h-24 rounded-lg"></div>
+        <div class="skeleton-block h-24 rounded-lg"></div>
+        <div class="skeleton-block h-24 rounded-lg"></div>
+        <div class="skeleton-block h-24 rounded-lg"></div>
+      </div>
+      <div class="skeleton-block h-64 rounded-lg"></div>
     </div>
   </div>
 
   <!-- Centralized Slide-Over Drawer Portal -->
   <div
     id="drawerBackdrop"
-    class="overlay-hidden fixed inset-0 z-40 bg-slate-950/40"
+    class="overlay-hidden fixed inset-0 z-40 bg-slate-950/45 backdrop-blur-[1px] transition-opacity duration-200"
     aria-hidden="true"
   ></div>
   <aside
     id="drawerPanel"
-    class="overlay-hidden fixed inset-y-0 right-0 z-50 flex w-full max-w-xl flex-col bg-white border-l border-slate-200 shadow-xl"
+    class="overlay-hidden civic-drawer fixed inset-y-0 right-0 z-50 flex w-full max-w-xl flex-col"
     role="dialog"
     aria-modal="true"
     aria-label="Document Inspector"
@@ -61,13 +69,13 @@
   <!-- Centralized Modal Portal -->
   <div
     id="modalBackdrop"
-    class="overlay-hidden fixed inset-0 z-50 flex items-center justify-center bg-slate-950/50 p-4 overflow-y-auto"
+    class="overlay-hidden fixed inset-0 z-50 flex items-center justify-center bg-slate-950/50 backdrop-blur-[1px] p-4 overflow-y-auto"
     role="dialog"
     aria-modal="true"
   >
     <div
       id="modalContent"
-      class="w-full max-w-2xl rounded-lg bg-white border border-slate-200 shadow-xl my-auto max-h-[90vh] flex flex-col overflow-hidden"
+      class="civic-modal w-full max-w-2xl my-auto max-h-[90vh] flex flex-col overflow-hidden"
     ></div>
   </div>
 

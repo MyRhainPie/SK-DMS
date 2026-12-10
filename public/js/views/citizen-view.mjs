@@ -6,13 +6,16 @@ import {
   formatFileSize,
   icon,
   openModal,
+  renderCardsSkeleton,
+  renderEmptyState,
+  renderTableSkeleton,
   showToast,
   statusTagClass,
 } from '../ui-utils.mjs';
 import { openDocumentInspector } from './documents-view.mjs';
 
 export async function renderMyRequestsView(container, { onMutated }) {
-  container.innerHTML = `<div class="py-12 text-center text-sm text-slate-500">Loading your submitted requests...</div>`;
+  container.innerHTML = renderTableSkeleton(4);
 
   let docs = [];
   async function loadRequests() {
@@ -38,12 +41,13 @@ export async function renderMyRequestsView(container, { onMutated }) {
         <div class="civic-card overflow-hidden">
           ${
             docs.length === 0
-              ? `
-            <div class="p-10 text-center space-y-3">
-              <p class="text-sm text-slate-600">You have not submitted any youth requests yet.</p>
-              <button type="button" id="emptyNewReqBtn" class="btn-primary">Submit Your First Request</button>
-            </div>
-          `
+              ? renderEmptyState({
+                  iconName: 'inbox',
+                  title: 'No youth requests submitted yet',
+                  description: 'Submit a KK certificate or educational assistance endorsement request to track its status here.',
+                  actionId: 'emptyNewReqBtn',
+                  actionLabel: 'Submit Your First Request',
+                })
               : `
             <!-- Mobile Card List (no horizontal scroll) -->
             <div class="md:hidden divide-y divide-slate-200">
@@ -280,7 +284,7 @@ export function openNewCitizenRequestModal({ onSaved } = {}) {
 }
 
 export async function renderTransparencyView(container) {
-  container.innerHTML = `<div class="py-12 text-center text-sm text-slate-500">Loading published SK resolutions...</div>`;
+  container.innerHTML = renderCardsSkeleton(4);
 
   let docs = [];
   let search = '';
@@ -314,7 +318,11 @@ export async function renderTransparencyView(container) {
         <div class="grid md:grid-cols-2 gap-4">
           ${
             list.length === 0
-              ? `<div class="md:col-span-2 civic-card p-10 text-center text-sm text-slate-500">No published resolutions match your search.</div>`
+              ? `<div class="md:col-span-2 civic-card">${renderEmptyState({
+                  iconName: 'globe',
+                  title: 'No matching public resolutions',
+                  description: 'Try broadening your search keyword to view published SK Barangay Pugaan resolutions.',
+                })}</div>`
               : list
                   .map(
                     (doc) => `

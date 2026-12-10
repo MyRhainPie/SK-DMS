@@ -115,7 +115,7 @@ export function icon(name, className = 'w-4 h-4 shrink-0') {
     moon: '<path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"/>',
     panelLeft: '<rect width="18" height="18" x="3" y="3" rx="2"/><path d="M9 3v18"/>',
   };
-  return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round" class="${className}" aria-hidden="true">${paths[name] || ''}</svg>`;
+  return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" class="${className}" aria-hidden="true">${paths[name] || ''}</svg>`;
 }
 
 export function showToast(message, variant = 'info') {
@@ -191,3 +191,134 @@ export function printHtmlSurface(html) {
   surface.innerHTML = html;
   window.print();
 }
+
+export function renderDashboardSkeleton() {
+  return `
+    <div class="space-y-6" aria-busy="true" aria-label="Loading dashboard">
+      <div class="flex items-end justify-between gap-4">
+        <div class="space-y-2">
+          <div class="skeleton-block h-7 w-52 rounded-md"></div>
+          <div class="skeleton-block h-4 w-80 max-w-full rounded-md"></div>
+        </div>
+        <div class="skeleton-block h-10 w-36 rounded-md hidden sm:block"></div>
+      </div>
+      <div class="grid grid-cols-2 lg:grid-cols-4 gap-4">
+        ${Array.from({ length: 4 })
+          .map(
+            () => `
+          <div class="civic-card p-5 space-y-3">
+            <div class="skeleton-block h-3.5 w-24 rounded"></div>
+            <div class="skeleton-block h-7 w-14 rounded"></div>
+          </div>
+        `
+          )
+          .join('')}
+      </div>
+      <div class="civic-card overflow-hidden">
+        <div class="px-6 py-4 border-b border-slate-200 flex items-center justify-between">
+          <div class="skeleton-block h-5 w-44 rounded"></div>
+          <div class="skeleton-block h-4 w-24 rounded"></div>
+        </div>
+        <div class="divide-y divide-slate-100">
+          ${Array.from({ length: 4 })
+            .map(
+              () => `
+            <div class="px-6 py-4 flex items-center justify-between gap-4">
+              <div class="space-y-2 flex-1">
+                <div class="skeleton-block h-4 w-2/3 rounded"></div>
+                <div class="skeleton-block h-3 w-1/3 rounded"></div>
+              </div>
+              <div class="skeleton-block h-6 w-24 rounded-full"></div>
+            </div>
+          `
+            )
+            .join('')}
+        </div>
+      </div>
+    </div>
+  `;
+}
+
+export function renderTableSkeleton(rows = 5) {
+  return `
+    <div class="space-y-6" aria-busy="true" aria-label="Loading records">
+      <div class="flex items-end justify-between gap-4">
+        <div class="space-y-2">
+          <div class="skeleton-block h-7 w-48 rounded-md"></div>
+          <div class="skeleton-block h-4 w-72 max-w-full rounded-md"></div>
+        </div>
+        <div class="skeleton-block h-10 w-40 rounded-md hidden sm:block"></div>
+      </div>
+      <div class="civic-card overflow-hidden">
+        <div class="px-5 py-3.5 border-b border-slate-200 flex gap-3">
+          <div class="skeleton-block h-9 flex-1 rounded-md"></div>
+          <div class="skeleton-block h-9 w-36 rounded-md hidden sm:block"></div>
+        </div>
+        <div class="divide-y divide-slate-100">
+          ${Array.from({ length: rows })
+            .map(
+              () => `
+            <div class="px-5 py-4 flex items-center justify-between gap-6">
+              <div class="skeleton-block h-4 w-24 rounded hidden sm:block"></div>
+              <div class="space-y-2 flex-1">
+                <div class="skeleton-block h-4 w-3/4 rounded"></div>
+                <div class="skeleton-block h-3 w-1/2 rounded"></div>
+              </div>
+              <div class="skeleton-block h-6 w-24 rounded-full"></div>
+            </div>
+          `
+            )
+            .join('')}
+        </div>
+      </div>
+    </div>
+  `;
+}
+
+export function renderCardsSkeleton(count = 4) {
+  return `
+    <div class="space-y-6" aria-busy="true" aria-label="Loading cards">
+      <div class="space-y-2">
+        <div class="skeleton-block h-7 w-56 rounded-md"></div>
+        <div class="skeleton-block h-4 w-80 max-w-full rounded-md"></div>
+      </div>
+      <div class="grid md:grid-cols-2 gap-4">
+        ${Array.from({ length: count })
+          .map(
+            () => `
+          <div class="civic-card p-6 space-y-3">
+            <div class="flex items-center justify-between">
+              <div class="skeleton-block h-3.5 w-24 rounded"></div>
+              <div class="skeleton-block h-5 w-20 rounded-full"></div>
+            </div>
+            <div class="skeleton-block h-5 w-5/6 rounded"></div>
+            <div class="skeleton-block h-4 w-full rounded"></div>
+            <div class="skeleton-block h-4 w-2/3 rounded"></div>
+          </div>
+        `
+          )
+          .join('')}
+      </div>
+    </div>
+  `;
+}
+
+export function renderEmptyState({ iconName = 'folder', title, description, actionId = '', actionLabel = '' }) {
+  return `
+    <div class="civic-empty-state">
+      <div class="civic-empty-icon">
+        ${icon(iconName, 'w-5 h-5')}
+      </div>
+      <div class="space-y-1 max-w-sm">
+        <p class="font-display text-sm font-semibold text-slate-900">${escapeHtml(title)}</p>
+        ${description ? `<p class="text-xs text-slate-500 leading-relaxed">${escapeHtml(description)}</p>` : ''}
+      </div>
+      ${
+        actionId && actionLabel
+          ? `<button type="button" id="${escapeHtml(actionId)}" class="btn-primary text-xs mt-1">${icon('plus', 'w-3.5 h-3.5')}<span>${escapeHtml(actionLabel)}</span></button>`
+          : ''
+      }
+    </div>
+  `;
+}
+
