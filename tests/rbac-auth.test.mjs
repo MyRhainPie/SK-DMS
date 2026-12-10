@@ -5,6 +5,7 @@ import { createApp } from '../server.js';
 import { hashPassword, verifyPassword } from '../lib/auth.mjs';
 import { canAccessRoute, ROLES } from '../lib/rbac.mjs';
 import { sanitizeStudioHtml } from '../lib/sanitize.mjs';
+import { parseSidebarCollapsed, resolveInitialTheme } from '../public/js/ui-preferences.mjs';
 
 function startServer(options = {}) {
   return new Promise((resolve, reject) => {
@@ -271,3 +272,16 @@ test('Full RBAC API lifecycle: Admin, Officer, Citizen ownership isolation, and 
     await new Promise((resolve) => server.close(resolve));
   }
 });
+
+test('UI preferences resolve system theme fallback, manual overrides, and sidebar persistence', () => {
+  assert.equal(resolveInitialTheme(null, true), 'dark');
+  assert.equal(resolveInitialTheme(null, false), 'light');
+  assert.equal(resolveInitialTheme('dark', false), 'dark');
+  assert.equal(resolveInitialTheme('light', true), 'light');
+  assert.equal(resolveInitialTheme('invalid', true), 'dark');
+
+  assert.equal(parseSidebarCollapsed('true'), true);
+  assert.equal(parseSidebarCollapsed('false'), false);
+  assert.equal(parseSidebarCollapsed(null), false);
+});
+

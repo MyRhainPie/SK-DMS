@@ -1,4 +1,5 @@
 import { apiFetch, setSession } from '../auth-guard.mjs';
+import { getTheme, toggleTheme } from '../ui-preferences.mjs';
 import { escapeHtml, icon, showToast } from '../ui-utils.mjs';
 
 export async function renderAuthView(root, { onAuthenticated }) {
@@ -60,7 +61,16 @@ export async function renderAuthView(root, { onAuthenticated }) {
         </section>
 
         <!-- Right Authentication Surface -->
-        <section class="lg:col-span-7 flex items-center justify-center p-6 sm:p-10">
+        <section class="lg:col-span-7 relative flex items-center justify-center p-6 sm:p-10">
+          <button
+            type="button"
+            id="authThemeToggleBtn"
+            class="icon-btn absolute top-4 right-4 sm:top-6 sm:right-6"
+            aria-label="${getTheme() === 'dark' ? 'Switch to light mode' : 'Switch to dark mode'}"
+            title="${getTheme() === 'dark' ? 'Switch to light mode' : 'Switch to dark mode'}"
+          >
+            ${getTheme() === 'dark' ? icon('sun', 'w-4 h-4') : icon('moon', 'w-4 h-4')}
+          </button>
           <div class="w-full max-w-md">
             ${
               status.needsAdminSetup
@@ -88,7 +98,7 @@ export async function renderAuthView(root, { onAuthenticated }) {
 
   function renderBootstrapCard() {
     return `
-      <div class="civic-card p-7 sm:p-8">
+      <div class="civic-card civic-callout-gold p-7 sm:p-8">
         <div class="flex items-center justify-between gap-2 mb-2">
           <div class="flex items-center gap-2 text-xs font-semibold uppercase tracking-wider text-[#B47B12]">
             ${icon('lock', 'w-3.5 h-3.5')}
@@ -325,6 +335,15 @@ export async function renderAuthView(root, { onAuthenticated }) {
   }
 
   function bindEvents() {
+    const authThemeBtn = root.querySelector('#authThemeToggleBtn');
+    authThemeBtn?.addEventListener('click', () => {
+      const next = toggleTheme();
+      const label = next === 'dark' ? 'Switch to light mode' : 'Switch to dark mode';
+      authThemeBtn.innerHTML = next === 'dark' ? icon('sun', 'w-4 h-4') : icon('moon', 'w-4 h-4');
+      authThemeBtn.setAttribute('aria-label', label);
+      authThemeBtn.setAttribute('title', label);
+    });
+
     root.querySelectorAll('[data-auth-tab]').forEach((btn) => {
       btn.addEventListener('click', () => {
         activeTab = btn.getAttribute('data-auth-tab');

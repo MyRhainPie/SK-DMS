@@ -21,6 +21,17 @@
   />
   <script src="https://cdn.tailwindcss.com"></script>
   <link rel="stylesheet" href="/css/civic.css" />
+  <script>
+    (function () {
+      try {
+        var saved = localStorage.getItem('sk_pugaan_theme');
+        var dark = saved === 'dark' || (!saved && window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches);
+        var mode = dark ? 'dark' : 'light';
+        document.documentElement.setAttribute('data-theme', mode);
+        if (dark) document.documentElement.classList.add('dark');
+      } catch (e) {}
+    })();
+  </script>
 </head>
 <body class="min-h-screen bg-[#F6F8FB] text-[#0F172A]">
   <!-- Top Philippine civic hairline bar -->

@@ -37,19 +37,19 @@ function renderCitizenDashboard(container, data, { navigate, openInspector, open
 
       <!-- 4-KPI Strip -->
       <div class="grid grid-cols-2 lg:grid-cols-4 gap-4">
-        <div class="civic-card p-4">
+        <div class="civic-kpi-card p-4">
           <p class="text-xs font-medium text-slate-500">My Requests</p>
           <p class="font-display text-2xl font-bold text-[#0B1F3A] tabular-nums mt-1">${m.total_requests}</p>
         </div>
-        <div class="civic-card p-4">
+        <div class="civic-kpi-card p-4">
           <p class="text-xs font-medium text-slate-500">Under Review</p>
           <p class="font-display text-2xl font-bold text-[#16468A] tabular-nums mt-1">${m.under_review}</p>
         </div>
-        <div class="civic-card p-4">
+        <div class="civic-kpi-card p-4">
           <p class="text-xs font-medium text-slate-500">Approved</p>
           <p class="font-display text-2xl font-bold text-[#065F46] tabular-nums mt-1">${m.approved}</p>
         </div>
-        <div class="civic-card p-4">
+        <div class="civic-kpi-card p-4">
           <p class="text-xs font-medium text-slate-500">Public Resolutions</p>
           <p class="font-display text-2xl font-bold text-[#0B1F3A] tabular-nums mt-1">${m.public_resolutions}</p>
         </div>
@@ -57,7 +57,7 @@ function renderCitizenDashboard(container, data, { navigate, openInspector, open
 
       <div class="grid lg:grid-cols-12 gap-6">
         <!-- My Requests -->
-        <section class="lg:col-span-7 civic-card overflow-hidden">
+        <section class="lg:col-span-7 civic-card civic-callout-gold overflow-hidden">
           <div class="px-5 py-4 border-b border-slate-200 flex items-center justify-between">
             <h3 class="font-display text-base font-bold text-[#0B1F3A]">My Recent Requests</h3>
             <button type="button" data-go="/my-requests" class="text-xs font-semibold text-[#16468A] hover:underline">View all</button>
@@ -142,26 +142,26 @@ function renderOfficialDashboard(container, data, user, { navigate, openInspecto
 
       <!-- 4-KPI Strip -->
       <div class="grid grid-cols-2 lg:grid-cols-4 gap-4">
-        <div class="civic-card p-4">
+        <div class="civic-kpi-card p-4">
           <p class="text-xs font-medium text-slate-500">Total Registry Records</p>
           <p class="font-display text-2xl font-bold text-[#0B1F3A] tabular-nums mt-1">${m.total_documents}</p>
         </div>
-        <div class="civic-card p-4">
+        <div class="civic-kpi-card p-4">
           <p class="text-xs font-medium text-slate-500">Awaiting Review</p>
           <p class="font-display text-2xl font-bold text-[#16468A] tabular-nums mt-1">${m.awaiting_review}</p>
         </div>
-        <div class="civic-card p-4">
+        <div class="civic-kpi-card p-4">
           <p class="text-xs font-medium text-slate-500">Returned for Revision</p>
           <p class="font-display text-2xl font-bold text-[#B47B12] tabular-nums mt-1">${m.needs_revision}</p>
         </div>
-        <div class="civic-card p-4">
+        <div class="civic-kpi-card p-4">
           <p class="text-xs font-medium text-slate-500">${user.role === ROLES.ADMIN ? 'Active Accounts' : 'Approved & Archived'}</p>
           <p class="font-display text-2xl font-bold text-[#065F46] tabular-nums mt-1">${user.role === ROLES.ADMIN ? m.active_users : m.approved_or_archived}</p>
         </div>
       </div>
 
       <!-- Priority Action Queue -->
-      <section class="civic-card overflow-hidden">
+      <section class="civic-card civic-callout-gold overflow-hidden">
         <div class="px-5 py-4 border-b border-slate-200 flex items-center justify-between gap-4">
           <div>
             <h3 class="font-display text-base font-bold text-[#0B1F3A]">Priority Action Queue</h3>
