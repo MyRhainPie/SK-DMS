@@ -75,61 +75,102 @@ export async function renderAuthView(root, { onAuthenticated }) {
     bindEvents();
   }
 
+  function generateRolePassword(prefix) {
+    const alphabet = 'ABCDEFGHJKLMNPQRSTUVWXYZ23456789';
+    const bytes = new Uint8Array(8);
+    window.crypto.getRandomValues(bytes);
+    let partA = '';
+    let partB = '';
+    for (let i = 0; i < 4; i++) partA += alphabet[bytes[i] % alphabet.length];
+    for (let i = 4; i < 8; i++) partB += alphabet[bytes[i] % alphabet.length];
+    return `${prefix}-${partA}-${partB}`;
+  }
+
   function renderBootstrapCard() {
     return `
       <div class="civic-card p-7 sm:p-8">
-        <div class="flex items-center gap-2 text-xs font-semibold uppercase tracking-wider text-[#B47B12] mb-2">
-          ${icon('lock', 'w-3.5 h-3.5')}
-          <span>Initial Setup Required</span>
+        <div class="flex items-center justify-between gap-2 mb-2">
+          <div class="flex items-center gap-2 text-xs font-semibold uppercase tracking-wider text-[#B47B12]">
+            ${icon('lock', 'w-3.5 h-3.5')}
+            <span>Initial Setup Required</span>
+          </div>
+          <button type="button" id="generateRolePasswordsBtn" class="btn-secondary text-xs py-1 px-2.5">
+            Generate All
+          </button>
         </div>
         <h2 class="font-display text-2xl font-bold text-[#0B1F3A] mb-2">
-          Claim Administrator Access
+          Set Passwords for All Roles
         </h2>
-        <p class="text-sm text-slate-600 mb-6">
-          Set an initial access passcode (minimum 8 characters) to activate <strong class="text-slate-900">Hon. Borromeo</strong> (Admin) and the seeded SK Pugaan portal accounts.
+        <p class="text-sm text-slate-600 mb-5">
+          Choose or generate separate passwords (minimum 8 characters each) to activate the seeded Admin, Officer, and Citizen accounts.
         </p>
 
         <form id="bootstrapForm" class="space-y-4">
           <div>
-            <label for="bootstrapPassword" class="block text-xs font-semibold uppercase tracking-wide text-slate-700 mb-1.5">
-              Initial Passcode
+            <label for="bootstrapAdminPassword" class="block text-xs font-semibold uppercase tracking-wide text-slate-700 mb-1">
+              Admin Password <span class="font-mono-tabular font-normal text-slate-500 normal-case">(borromeo)</span>
             </label>
             <input
-              id="bootstrapPassword"
-              name="password"
+              id="bootstrapAdminPassword"
+              name="admin_password"
               type="password"
               required
               minlength="8"
               autocomplete="new-password"
               placeholder="At least 8 characters"
-              class="civic-input"
+              class="civic-input font-mono-tabular"
             />
           </div>
           <div>
-            <label for="bootstrapConfirm" class="block text-xs font-semibold uppercase tracking-wide text-slate-700 mb-1.5">
-              Confirm Passcode
+            <label for="bootstrapOfficerPassword" class="block text-xs font-semibold uppercase tracking-wide text-slate-700 mb-1">
+              Officer Password <span class="font-mono-tabular font-normal text-slate-500 normal-case">(delacruz, paco, sumo)</span>
             </label>
             <input
-              id="bootstrapConfirm"
-              name="confirm"
+              id="bootstrapOfficerPassword"
+              name="officer_password"
               type="password"
               required
               minlength="8"
               autocomplete="new-password"
-              placeholder="Re-enter passcode"
-              class="civic-input"
+              placeholder="At least 8 characters"
+              class="civic-input font-mono-tabular"
             />
+          </div>
+          <div>
+            <label for="bootstrapCitizenPassword" class="block text-xs font-semibold uppercase tracking-wide text-slate-700 mb-1">
+              Citizen Password <span class="font-mono-tabular font-normal text-slate-500 normal-case">(msantos, cmendoza)</span>
+            </label>
+            <input
+              id="bootstrapCitizenPassword"
+              name="citizen_password"
+              type="password"
+              required
+              minlength="8"
+              autocomplete="new-password"
+              placeholder="At least 8 characters"
+              class="civic-input font-mono-tabular"
+            />
+          </div>
+
+          <div class="flex items-center justify-between gap-2 text-xs">
+            <label class="flex items-center gap-2 text-slate-600 cursor-pointer">
+              <input id="toggleShowSetupPasswords" type="checkbox" class="rounded border-slate-300" />
+              <span>Show passwords</span>
+            </label>
+            <button type="button" id="copyRolePasswordsBtn" class="font-semibold text-[#16468A] hover:underline">
+              Copy credentials
+            </button>
           </div>
 
           <div id="authError" class="hidden rounded-md bg-[#FFF1F2] border border-[#FECDD3] px-3.5 py-2.5 text-sm text-[#9F1239]"></div>
 
           <button type="submit" id="bootstrapSubmitBtn" class="btn-primary w-full py-2.5">
-            Activate Portal &amp; Sign In as Admin
+            Activate All Roles &amp; Sign In as Admin
           </button>
         </form>
 
-        <p class="mt-5 text-xs text-slate-500">
-          Passcodes are hashed with <span class="font-mono-tabular">scrypt</span> on the server. After activation, you may sign in as Officer (<span class="font-mono-tabular">delacruz</span>) or Citizen (<span class="font-mono-tabular">msantos</span>) using the same passcode or register new Citizen accounts.
+        <p class="mt-4 text-xs text-slate-500">
+          Each password is hashed with <span class="font-mono-tabular">scrypt</span> on the server. Save your passwords before activating, or configure <span class="font-mono-tabular">ADMIN_INITIAL_PASSWORD</span>, <span class="font-mono-tabular">OFFICER_INITIAL_PASSWORD</span>, and <span class="font-mono-tabular">CITIZEN_INITIAL_PASSWORD</span> in Secrets.
         </p>
       </div>
     `;
@@ -304,12 +345,56 @@ export async function renderAuthView(root, { onAuthenticated }) {
 
     const bootstrapForm = root.querySelector('#bootstrapForm');
     if (bootstrapForm) {
+      const adminInput = root.querySelector('#bootstrapAdminPassword');
+      const officerInput = root.querySelector('#bootstrapOfficerPassword');
+      const citizenInput = root.querySelector('#bootstrapCitizenPassword');
+      const showToggle = root.querySelector('#toggleShowSetupPasswords');
+
+      const setVisibility = (visible) => {
+        const nextType = visible ? 'text' : 'password';
+        if (adminInput) adminInput.type = nextType;
+        if (officerInput) officerInput.type = nextType;
+        if (citizenInput) citizenInput.type = nextType;
+      };
+
+      showToggle?.addEventListener('change', (e) => {
+        setVisibility(Boolean(e.target.checked));
+      });
+
+      root.querySelector('#generateRolePasswordsBtn')?.addEventListener('click', () => {
+        adminInput.value = generateRolePassword('Admin');
+        officerInput.value = generateRolePassword('Officer');
+        citizenInput.value = generateRolePassword('Citizen');
+        if (showToggle) showToggle.checked = true;
+        setVisibility(true);
+        showToast('Generated unique strong passwords for Admin, Officer, and Citizen.', 'info');
+      });
+
+      root.querySelector('#copyRolePasswordsBtn')?.addEventListener('click', async () => {
+        const summary = [
+          `Admin (borromeo): ${adminInput.value || '(not set)'}`,
+          `Officer (delacruz, paco, sumo): ${officerInput.value || '(not set)'}`,
+          `Citizen (msantos, cmendoza): ${citizenInput.value || '(not set)'}`,
+        ].join('\n');
+        try {
+          await navigator.clipboard.writeText(summary);
+          showToast('Role credentials copied to clipboard.', 'success');
+        } catch {
+          showToast('Copy manually from the visible password fields.', 'info');
+        }
+      });
+
       bootstrapForm.addEventListener('submit', async (e) => {
         e.preventDefault();
-        const pw = root.querySelector('#bootstrapPassword').value;
-        const confirm = root.querySelector('#bootstrapConfirm').value;
-        if (pw !== confirm) {
-          showAuthError('Passcodes do not match.');
+        const admin_password = adminInput.value;
+        const officer_password = officerInput.value;
+        const citizen_password = citizenInput.value;
+        if (
+          admin_password.length < 8 ||
+          officer_password.length < 8 ||
+          citizen_password.length < 8
+        ) {
+          showAuthError('All three role passwords must be at least 8 characters long.');
           return;
         }
         const btn = root.querySelector('#bootstrapSubmitBtn');
@@ -318,10 +403,10 @@ export async function renderAuthView(root, { onAuthenticated }) {
           const data = await apiFetch('/api/auth/bootstrap', {
             method: 'POST',
             skipAuth: true,
-            body: { password: pw },
+            body: { admin_password, officer_password, citizen_password },
           });
           setSession(data);
-          showToast('Portal activated. Signed in as Hon. Borromeo (Admin).', 'success');
+          showToast('All role passwords activated. Signed in as Hon. Borromeo (Admin).', 'success');
           onAuthenticated();
         } catch (err) {
           showAuthError(err.message);

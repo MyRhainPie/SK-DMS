@@ -74,20 +74,31 @@ export async function renderUsersView(container) {
                       </td>
                       <td><span class="${statusTagClass(u.account_status)}">${escapeHtml(u.account_status)}</span></td>
                       <td class="text-right">
-                        ${
-                          isSelf
-                            ? `<span class="text-xs text-slate-400">Current session</span>`
-                            : `
+                        <div class="inline-flex items-center gap-2">
                           <button
                             type="button"
-                            data-toggle-status="${escapeHtml(u.user_id)}"
-                            data-next-status="${u.account_status === 'Active' ? 'Suspended' : 'Active'}"
-                            class="btn-secondary text-xs py-1.5 px-3"
+                            data-reset-pw="${escapeHtml(u.user_id)}"
+                            data-reset-name="${escapeHtml(u.full_name)}"
+                            data-reset-username="${escapeHtml(u.username)}"
+                            class="btn-secondary text-xs py-1.5 px-2.5"
                           >
-                            ${u.account_status === 'Active' ? 'Suspend' : 'Reactivate'}
+                            Set Password
                           </button>
-                        `
-                        }
+                          ${
+                            isSelf
+                              ? ''
+                              : `
+                            <button
+                              type="button"
+                              data-toggle-status="${escapeHtml(u.user_id)}"
+                              data-next-status="${u.account_status === 'Active' ? 'Suspended' : 'Active'}"
+                              class="btn-secondary text-xs py-1.5 px-2.5"
+                            >
+                              ${u.account_status === 'Active' ? 'Suspend' : 'Reactivate'}
+                            </button>
+                          `
+                          }
+                        </div>
                       </td>
                     </tr>
                   `;
@@ -102,6 +113,16 @@ export async function renderUsersView(container) {
 
     container.querySelector('#addUserBtn')?.addEventListener('click', () => {
       openCreateUserModal(loadUsers);
+    });
+
+    container.querySelectorAll('[data-reset-pw]').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        openResetPasswordModal({
+          userId: btn.getAttribute('data-reset-pw'),
+          fullName: btn.getAttribute('data-reset-name'),
+          username: btn.getAttribute('data-reset-username'),
+        });
+      });
     });
 
     container.querySelectorAll('[data-user-role]').forEach((select) => {
@@ -137,6 +158,61 @@ export async function renderUsersView(container) {
         }
       });
     });
+  }
+
+  function openResetPasswordModal({ userId, fullName, username }) {
+    openModal(
+      `
+        <div class="px-6 py-4 border-b border-slate-200 flex items-center justify-between">
+          <div>
+            <h3 class="font-display text-lg font-bold text-[#0B1F3A]">Set Account Password</h3>
+            <p class="text-xs text-slate-500 mt-0.5">${escapeHtml(fullName)} (<span class="font-mono-tabular">${escapeHtml(username)}</span>)</p>
+          </div>
+          <button type="button" id="closeModalBtn" class="btn-ghost p-1.5" aria-label="Close modal">${icon('x', 'w-5 h-5')}</button>
+        </div>
+        <form id="resetPwForm" class="p-6 space-y-4">
+          <div>
+            <div class="flex items-center justify-between mb-1">
+              <label for="resetPwInput" class="block text-xs font-semibold uppercase tracking-wide text-slate-700">New Password *</label>
+              <button type="button" id="genSinglePwBtn" class="text-xs font-semibold text-[#16468A] hover:underline">Generate Strong</button>
+            </div>
+            <input id="resetPwInput" type="text" required minlength="8" class="civic-input font-mono-tabular" placeholder="Minimum 8 characters" />
+          </div>
+          <div class="pt-4 border-t border-slate-200 flex justify-end gap-2.5">
+            <button type="button" id="cancelResetBtn" class="btn-secondary">Cancel</button>
+            <button type="submit" class="btn-primary">Save Password</button>
+          </div>
+        </form>
+      `,
+      (el) => {
+        el.querySelector('#closeModalBtn')?.addEventListener('click', closeAllOverlays);
+        el.querySelector('#cancelResetBtn')?.addEventListener('click', closeAllOverlays);
+        el.querySelector('#genSinglePwBtn')?.addEventListener('click', () => {
+          const alphabet = 'ABCDEFGHJKLMNPQRSTUVWXYZ23456789';
+          const bytes = new Uint8Array(8);
+          window.crypto.getRandomValues(bytes);
+          let a = '';
+          let b = '';
+          for (let i = 0; i < 4; i++) a += alphabet[bytes[i] % alphabet.length];
+          for (let i = 4; i < 8; i++) b += alphabet[bytes[i] % alphabet.length];
+          el.querySelector('#resetPwInput').value = `SK-${a}-${b}`;
+        });
+        el.querySelector('#resetPwForm')?.addEventListener('submit', async (e) => {
+          e.preventDefault();
+          const password = el.querySelector('#resetPwInput').value;
+          try {
+            await apiFetch(`/api/users/${encodeURIComponent(userId)}`, {
+              method: 'PATCH',
+              body: { password },
+            });
+            closeAllOverlays();
+            showToast(`Password updated for ${username}.`, 'success');
+          } catch (err) {
+            showToast(err.message, 'error');
+          }
+        });
+      }
+    );
   }
 
   try {

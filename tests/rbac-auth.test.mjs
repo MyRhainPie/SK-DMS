@@ -74,7 +74,7 @@ test('canAccessRoute enforces strict Admin, Officer, and Citizen route matrix', 
   assert.equal(canAccessRoute(null, '/dashboard'), false);
 });
 
-test('First-run bootstrap claims Admin access once and locks subsequent claims with 409', async () => {
+test('First-run bootstrap claims distinct per-role passwords once and locks subsequent claims with 409', async () => {
   const { server, baseUrl } = await startServer({ initialPassword: '' });
   try {
     const status1 = await jsonReq(baseUrl, '/api/auth/bootstrap-status');
@@ -83,12 +83,38 @@ test('First-run bootstrap claims Admin access once and locks subsequent claims w
 
     const claim1 = await jsonReq(baseUrl, '/api/auth/bootstrap', {
       method: 'POST',
-      body: { password: 'InitialClaim#2026' },
+      body: {
+        admin_password: 'AdminRole#2026',
+        officer_password: 'OfficerRole#2026',
+        citizen_password: 'CitizenRole#2026',
+      },
     });
     assert.equal(claim1.status, 200);
     assert.equal(claim1.data.user.role, 'Admin');
     assert.equal(claim1.data.user.username, 'borromeo');
     assert.ok(claim1.data.token);
+
+    // Officer cannot log in with Admin password, succeeds with Officer password
+    const badOfficer = await jsonReq(baseUrl, '/api/auth/login', {
+      method: 'POST',
+      body: { username: 'delacruz', password: 'AdminRole#2026' },
+    });
+    assert.equal(badOfficer.status, 401);
+
+    const okOfficer = await jsonReq(baseUrl, '/api/auth/login', {
+      method: 'POST',
+      body: { username: 'delacruz', password: 'OfficerRole#2026' },
+    });
+    assert.equal(okOfficer.status, 200);
+    assert.equal(okOfficer.data.user.role, 'Officer');
+
+    // Citizen succeeds with Citizen password
+    const okCitizen = await jsonReq(baseUrl, '/api/auth/login', {
+      method: 'POST',
+      body: { username: 'msantos', password: 'CitizenRole#2026' },
+    });
+    assert.equal(okCitizen.status, 200);
+    assert.equal(okCitizen.data.user.role, 'Citizen');
 
     const claim2 = await jsonReq(baseUrl, '/api/auth/bootstrap', {
       method: 'POST',
